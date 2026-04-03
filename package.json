@@ -1,0 +1,31 @@
+{
+  "name": "goodlog-site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "packageManager": "npm@10.9.3",
+  "scripts": {
+    "dev": "vite",
+    "dev:vercel": "vercel dev --listen 3001",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "start": "vite preview --host 0.0.0.0 --port 3001",
+    "test:waitlist": "node scripts/test-waitlist-api.mjs",
+    "test:waitlist:http": "WAITLIST_TEST_URL=http://127.0.0.1:3001/api/waitlist node scripts/test-waitlist-api.mjs",
+    "qa:lighthouse": "lighthouse http://127.0.0.1:3001 --quiet --chrome-flags=\"--headless\" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=./lighthouse-report"
+  },
+  "dependencies": {
+    "@sentry/node": "^10.47.0",
+    "@sentry/react": "^10.47.0",
+    "dotenv": "^17.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.179.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "lighthouse": "^13.0.3",
+    "vercel": "^50.39.0",
+    "vite": "^7.1.3"
+  }
+}
