@@ -1,4 +1,4 @@
-// Health endpoint is intentionally minimal for deployment and preview probes.
+// Health endpoint is intentionally minimal for deployment, runtime, and preview probes.
 export default function handler(_req, res) {
   return res.status(200).json({
     status: "ok",
