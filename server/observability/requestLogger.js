@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { serverEnv } from "../config/env.js";
 
 const redactForLog = (value) => {
   if (!value) {
@@ -36,6 +37,7 @@ export const createRequestLogger = ({
     requestId,
     route,
     method,
+    deploymentEnvironment: serverEnv.deploymentEnvironment,
     clientIdHash: redactForLog(clientId),
   };
 
@@ -67,6 +69,7 @@ export const createRequestLogger = ({
         ...details,
       });
     },
+    requestId,
     redact: redactForLog,
   };
 };

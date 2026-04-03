@@ -46,7 +46,8 @@ export const incrementVercelKvWindow = async ({ key, windowMs }) => {
 
   const [countRaw, ttlRaw] = responseBody?.result || [];
   const count = Number(countRaw);
-  const resetAfterMs = Math.max(0, Number(ttlRaw) || 0);
+  const ttl = Number(ttlRaw);
+  const resetAfterMs = ttl > 0 ? ttl : windowMs;
 
   if (!Number.isFinite(count) || count < 1) {
     const error = new Error("Vercel KV returned an invalid rate limit response.");

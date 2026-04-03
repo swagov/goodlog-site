@@ -6,6 +6,7 @@ const buckets = globalThis.__goodlogRateLimitBuckets || new Map();
 globalThis.__goodlogRateLimitBuckets = buckets;
 
 let hasWarnedAboutFallback = false;
+let hasWarnedAboutKvStoreError = false;
 
 const readClientIdentifier = (request) => {
   const forwardedFor = request?.headers?.["x-forwarded-for"]
@@ -62,15 +63,42 @@ export const createRateLimit = ({
   const check = async (requestOrKey) => {
     const clientIp =
       typeof requestOrKey === "string" ? requestOrKey : readClientIdentifier(requestOrKey);
-    const rateLimitKey = `${serverEnv.kvRateLimitPrefix}:${keyPrefix}:${clientIp}`;
+    const rateLimitKey = [
+      serverEnv.kvRateLimitPrefix,
+      serverEnv.deploymentEnvironment,
+      keyPrefix,
+      clientIp,
+    ].join(":");
 
     let state;
 
     if (isVercelKvConfigured()) {
-      state = await incrementVercelKvWindow({
-        key: rateLimitKey,
-        windowMs,
-      });
+      try {
+        state = await incrementVercelKvWindow({
+          key: rateLimitKey,
+          windowMs,
+        });
+      } catch (error) {
+        if (!hasWarnedAboutKvStoreError) {
+          hasWarnedAboutKvStoreError = true;
+          console.error(
+            JSON.stringify({
+              timestamp: new Date().toISOString(),
+              level: "error",
+              event: "rate_limit.kv_store_unavailable",
+              message: error.message,
+              code: error.code || "KV_RATE_LIMIT_UNKNOWN_ERROR",
+            }),
+          );
+        }
+
+        state = {
+          ...incrementInMemoryWindow(rateLimitKey),
+          fallbackReason: "kv_request_failed",
+          degradedFrom: "vercel_kv",
+          storeErrorCode: error.code || "KV_RATE_LIMIT_UNKNOWN_ERROR",
+        };
+      }
     } else {
       if (!hasWarnedAboutFallback) {
         hasWarnedAboutFallback = true;
@@ -84,23 +112,33 @@ export const createRateLimit = ({
         );
       }
 
-      state = incrementInMemoryWindow(rateLimitKey);
+      state = {
+        ...incrementInMemoryWindow(rateLimitKey),
+        fallbackReason: "kv_not_configured",
+      };
     }
+
+    const remaining = Math.max(0, maxRequests - state.count);
+    const metadata = {
+      identifier: clientIp,
+      count: state.count,
+      limit: maxRequests,
+      remaining,
+      resetAfterMs: state.resetAfterMs,
+      storage: state.storage,
+      fallbackReason: state.fallbackReason,
+      degradedFrom: state.degradedFrom,
+      storeErrorCode: state.storeErrorCode,
+    };
 
     if (state.count > maxRequests) {
       const error = new Error("Too many requests. Please wait a few minutes and try again.");
       error.statusCode = 429;
-      error.rateLimit = state;
+      error.rateLimit = metadata;
       throw error;
     }
 
-    return {
-      identifier: clientIp,
-      count: state.count,
-      remaining: Math.max(0, maxRequests - state.count),
-      resetAfterMs: state.resetAfterMs,
-      storage: state.storage,
-    };
+    return metadata;
   };
 
   return {

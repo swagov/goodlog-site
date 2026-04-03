@@ -6,6 +6,7 @@ const testEmail =
 const testSource = process.env.WAITLIST_TEST_SOURCE || "smoke_test_script";
 const testLocale = process.env.WAITLIST_TEST_LOCALE || "en-AE";
 const testUrl = process.env.WAITLIST_TEST_URL || "";
+const testClientIp = process.env.WAITLIST_TEST_IP || `127.0.0.${(Date.now() % 200) + 10}`;
 
 const executeHttpMode = async () => {
   const response = await fetch(testUrl, {
@@ -13,6 +14,7 @@ const executeHttpMode = async () => {
     headers: {
       "Content-Type": "application/json",
       "User-Agent": "goodlog-waitlist-smoke-test",
+      "X-Forwarded-For": testClientIp,
     },
     body: JSON.stringify({
       email: testEmail,
@@ -26,6 +28,8 @@ const executeHttpMode = async () => {
   assert.equal(response.status, 200, `Expected 200 response, received ${response.status}`);
   assert.equal(payload?.ok, true, "Expected ok=true from waitlist API");
   assert.equal(payload?.lead?.status, "accepted", "Expected accepted waitlist status");
+  assert.ok(response.headers.get("x-request-id"), "Expected x-request-id header");
+  assert.ok(response.headers.get("x-rate-limit-reset-after-ms"), "Expected reset header");
 
   return {
     mode: "http",
@@ -49,7 +53,7 @@ const executeDirectMode = async () => {
     "content-type": "application/json",
     "user-agent": "goodlog-waitlist-smoke-test",
     "accept-language": testLocale,
-    "x-forwarded-for": "127.0.0.1",
+    "x-forwarded-for": testClientIp,
   };
 
   let captured;
@@ -75,6 +79,8 @@ const executeDirectMode = async () => {
   assert.equal(res.statusCode, 200, `Expected 200 response, received ${res.statusCode}`);
   assert.equal(captured?.ok, true, "Expected ok=true from waitlist handler");
   assert.equal(captured?.lead?.status, "accepted", "Expected accepted waitlist status");
+  assert.ok(res.headers["x-request-id"], "Expected x-request-id header");
+  assert.ok(res.headers["x-rate-limit-reset-after-ms"], "Expected reset header");
 
   return {
     mode: "direct",

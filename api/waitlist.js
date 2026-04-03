@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { serverEnv } from "../server/config/env.js";
 import { captureServerException, initializeServerMonitoring } from "../server/monitoring/sentry.server.js";
 import { createRequestLogger } from "../server/observability/requestLogger.js";
 import { createWaitlistLead } from "../server/services/waitlistService.js";
@@ -9,6 +10,28 @@ const waitlistRateLimit = createRateLimit({
   maxRequests: 8,
   keyPrefix: "waitlist",
 });
+
+const createDefaultRateLimitMetadata = () => ({
+  limit: 8,
+  remaining: 8,
+  resetAfterMs: 0,
+  storage: "uninitialized",
+});
+
+const setRateLimitHeaders = (res, rateLimit, { includeRetryAfter = false } = {}) => {
+  if (!rateLimit) {
+    return;
+  }
+
+  res.setHeader("x-rate-limit-limit", String(rateLimit.limit));
+  res.setHeader("x-rate-limit-remaining", String(rateLimit.remaining));
+  res.setHeader("x-rate-limit-reset-after-ms", String(rateLimit.resetAfterMs));
+  res.setHeader("x-rate-limit-storage", rateLimit.storage);
+
+  if (includeRetryAfter && rateLimit.resetAfterMs > 0) {
+    res.setHeader("retry-after", String(Math.ceil(rateLimit.resetAfterMs / 1000)));
+  }
+};
 
 const readJsonBody = async (req) => {
   if (req.body && typeof req.body === "object") {
@@ -54,6 +77,7 @@ export default async function handler(req, res) {
     || crypto.randomUUID();
   res.setHeader("x-request-id", requestId);
   res.setHeader("cache-control", "no-store");
+  setRateLimitHeaders(res, createDefaultRateLimitMetadata());
   const logger = createRequestLogger({
     requestId,
     route: "/api/waitlist",
@@ -72,6 +96,16 @@ export default async function handler(req, res) {
   try {
     const body = await readJsonBody(req);
     const rateLimit = await waitlistRateLimit.check(req);
+    setRateLimitHeaders(res, rateLimit);
+
+    if (rateLimit.degradedFrom || rateLimit.storeErrorCode) {
+      logger.info("rate_limit.degraded", {
+        rateLimitStorage: rateLimit.storage,
+        fallbackReason: rateLimit.fallbackReason,
+        degradedFrom: rateLimit.degradedFrom,
+        storeErrorCode: rateLimit.storeErrorCode,
+      });
+    }
 
     const lead = await createWaitlistLead({
       email: body?.email || "",
@@ -93,22 +127,48 @@ export default async function handler(req, res) {
       lead,
     });
   } catch (error) {
+    if (error?.rateLimit) {
+      setRateLimitHeaders(res, error.rateLimit, {
+        includeRetryAfter: error?.statusCode === 429,
+      });
+    }
+
     logger.error("waitlist.submit_failed", error, {
       rateLimitStorage: error?.rateLimit?.storage,
       rateLimitCount: error?.rateLimit?.count,
-    });
-
-    await captureServerException(error, {
-      route: "/api/waitlist",
-      requestId,
-      method: req.method,
-      hasBody: Boolean(req.body),
+      rateLimitRemaining: error?.rateLimit?.remaining,
+      rateLimitResetAfterMs: error?.rateLimit?.resetAfterMs,
     });
 
     const statusCode =
       typeof error?.statusCode === "number" && error.statusCode >= 400 && error.statusCode < 500
         ? error.statusCode
         : 500;
+
+    const shouldIgnoreForSentry =
+      statusCode === 429 && serverEnv.ignoreRateLimitErrors;
+
+    if (!shouldIgnoreForSentry) {
+      await captureServerException(error, {
+        route: "/api/waitlist",
+        requestId,
+        method: req.method,
+        hasBody: Boolean(req.body),
+        rateLimitStorage: error?.rateLimit?.storage,
+        rateLimitResetAfterMs: error?.rateLimit?.resetAfterMs,
+      });
+    } else {
+      logger.info("waitlist.rate_limit_not_captured", {
+        rateLimitStorage: error?.rateLimit?.storage,
+        ignoreRateLimitErrors: true,
+      });
+    }
+
+    logger.complete(statusCode, {
+      outcome: statusCode === 429 ? "rate_limited" : "error",
+      rateLimitStorage: error?.rateLimit?.storage,
+      rateLimitRemaining: error?.rateLimit?.remaining,
+    });
 
     return res.status(statusCode).json({
       error: statusCode < 500 ? error.message : "Unexpected server error.",
