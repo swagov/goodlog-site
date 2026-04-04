@@ -1,3 +1,5 @@
+export const MAX_EMAIL_LENGTH = 120;
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const normalizeEmail = (value) => value.trim().toLowerCase();
@@ -13,7 +15,7 @@ export const validateEmail = (value) => {
     return "Enter a valid email address.";
   }
 
-  if (normalizedEmail.length > 254) {
+  if (normalizedEmail.length > MAX_EMAIL_LENGTH) {
     return "Email address is too long.";
   }
 

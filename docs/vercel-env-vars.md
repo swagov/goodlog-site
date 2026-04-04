@@ -10,6 +10,7 @@ Set the following variables in the Vercel project for `Production`, `Preview`, a
 - `AIRTABLE_WAITLIST_TYPE`
 - `AIRTABLE_WAITLIST_STATUS`
 - `AIRTABLE_WAITLIST_SOURCE`
+- `ALLOWED_ORIGINS`
 - `SENTRY_DSN`
 - `VITE_SENTRY_DSN`
 
@@ -30,6 +31,7 @@ Set the following variables in the Vercel project for `Production`, `Preview`, a
 ## Notes
 
 - `KV_REST_API_URL` and `KV_REST_API_TOKEN` should come from a Vercel KV / Upstash Redis integration.
+- `ALLOWED_ORIGINS` should explicitly include `https://goodlog.app` and `https://www.goodlog.app`. Add preview URLs only where needed for non-production testing.
 - If `KV_REST_API_URL` and `KV_REST_API_TOKEN` are absent, the server will derive them from `KV_URL` or `REDIS_URL` when those integration-provided variables are available.
 - `KV_REST_API_READ_ONLY_TOKEN` is intentionally not used for rate limiting, because the limiter needs write access for atomic increments.
 - `VERCEL_ENV` is injected by Vercel automatically and is used by the waitlist API to separate `production`, `preview`, and `development` rate-limit namespaces.

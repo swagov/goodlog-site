@@ -1,7 +1,8 @@
 import { normalizeEmail, validateEmail } from "../../src/shared/validation/email.js";
 import { createAirtableWaitlistRecord } from "../integrations/airtableWaitlistRepository.js";
+import { rememberWaitlistEmail } from "../utils/waitlistDedupe.js";
 
-export const createWaitlistLead = async ({ email, source, locale, userAgent }) => {
+export const createWaitlistLead = async ({ email, source }) => {
   const validationError = validateEmail(email);
 
   if (validationError) {
@@ -11,16 +12,17 @@ export const createWaitlistLead = async ({ email, source, locale, userAgent }) =
   }
 
   const normalizedEmail = normalizeEmail(email);
+  const dedupeState = await rememberWaitlistEmail(normalizedEmail);
 
-  await createAirtableWaitlistRecord({
-    email: normalizedEmail,
-    source,
-    locale,
-    userAgent,
-  });
+  if (!dedupeState.isDuplicate) {
+    await createAirtableWaitlistRecord({
+      email: normalizedEmail,
+    });
+  }
 
   return {
     email: normalizedEmail,
     status: "accepted",
+    wasDeduplicated: dedupeState.isDuplicate,
   };
 };

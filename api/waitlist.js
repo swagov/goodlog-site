@@ -2,18 +2,26 @@ import crypto from "node:crypto";
 import { serverEnv } from "../server/config/env.js";
 import { captureServerException, initializeServerMonitoring } from "../server/monitoring/sentry.server.js";
 import { createRequestLogger } from "../server/observability/requestLogger.js";
+import { applyCorsHeaders, assertAllowedOrigin } from "../server/security/origin.js";
 import { createWaitlistLead } from "../server/services/waitlistService.js";
 import { createRateLimit } from "../server/utils/rateLimit.js";
+import {
+  parseWaitlistPayload,
+  WAITLIST_HONEYPOT_FIELD,
+} from "../server/validation/waitlistSchema.js";
 
 const waitlistRateLimit = createRateLimit({
-  windowMs: 10 * 60 * 1000,
-  maxRequests: 8,
+  windowMs: 60 * 1000,
+  maxRequests: 5,
   keyPrefix: "waitlist",
 });
 
+const MAX_REQUEST_BODY_BYTES = 2 * 1024;
+const JSON_CONTENT_TYPE = "application/json";
+
 const createDefaultRateLimitMetadata = () => ({
-  limit: 8,
-  remaining: 8,
+  limit: 5,
+  remaining: 5,
   resetAfterMs: 0,
   storage: "uninitialized",
 });
@@ -33,12 +41,42 @@ const setRateLimitHeaders = (res, rateLimit, { includeRetryAfter = false } = {})
   }
 };
 
+const readHeader = (request, name) => {
+  const value = request?.headers?.[name];
+
+  if (Array.isArray(value)) {
+    return value[0] || "";
+  }
+
+  if (typeof value === "string") {
+    return value;
+  }
+
+  return request?.headers?.get?.(name) || "";
+};
+
+const assertJsonRequest = (req) => {
+  const contentType = readHeader(req, "content-type").toLowerCase();
+
+  if (!contentType.includes(JSON_CONTENT_TYPE)) {
+    const error = new Error("Content-Type must be application/json.");
+    error.statusCode = 415;
+    throw error;
+  }
+};
+
 const readJsonBody = async (req) => {
   if (req.body && typeof req.body === "object") {
     return req.body;
   }
 
   if (typeof req.body === "string" && req.body.trim()) {
+    if (Buffer.byteLength(req.body, "utf8") > MAX_REQUEST_BODY_BYTES) {
+      const error = new Error("Request body is too large.");
+      error.statusCode = 413;
+      throw error;
+    }
+
     try {
       return JSON.parse(req.body);
     } catch {
@@ -48,10 +86,28 @@ const readJsonBody = async (req) => {
     }
   }
 
+  const contentLength = Number(readHeader(req, "content-length"));
+
+  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BODY_BYTES) {
+    const error = new Error("Request body is too large.");
+    error.statusCode = 413;
+    throw error;
+  }
+
   const chunks = [];
+  let totalBytes = 0;
 
   for await (const chunk of req) {
-    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+    const nextChunk = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    totalBytes += nextChunk.length;
+
+    if (totalBytes > MAX_REQUEST_BODY_BYTES) {
+      const error = new Error("Request body is too large.");
+      error.statusCode = 413;
+      throw error;
+    }
+
+    chunks.push(nextChunk);
   }
 
   if (chunks.length === 0) {
@@ -59,11 +115,23 @@ const readJsonBody = async (req) => {
   }
 
   try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
-  } catch {
-    const error = new Error("Invalid JSON body.");
-    error.statusCode = 400;
-    throw error;
+    const parsed = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      const error = new Error("Request body must be a JSON object.");
+      error.statusCode = 400;
+      throw error;
+    }
+
+    return parsed;
+  } catch (parseError) {
+    if (parseError?.statusCode) {
+      throw parseError;
+    }
+
+    const invalidJsonError = new Error("Invalid JSON body.");
+    invalidJsonError.statusCode = 400;
+    throw invalidJsonError;
   }
 };
 
@@ -85,8 +153,22 @@ export default async function handler(req, res) {
     clientId,
   });
 
+  if (req.method === "OPTIONS") {
+    try {
+      const { origin } = assertAllowedOrigin(req);
+      applyCorsHeaders(res, origin);
+      logger.complete(204, { outcome: "preflight_ok" });
+      return res.status(204).end();
+    } catch (error) {
+      logger.complete(403, { outcome: "origin_rejected" });
+      return res.status(403).json({
+        error: "Origin is not allowed.",
+      });
+    }
+  }
+
   if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
+    res.setHeader("Allow", "POST, OPTIONS");
     logger.complete(405, { outcome: "method_not_allowed" });
     return res.status(405).json({
       error: "Method not allowed.",
@@ -94,9 +176,13 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = await readJsonBody(req);
+    const { origin } = assertAllowedOrigin(req);
+    applyCorsHeaders(res, origin);
+    assertJsonRequest(req);
+
     const rateLimit = await waitlistRateLimit.check(req);
     setRateLimitHeaders(res, rateLimit);
+    const body = parseWaitlistPayload(await readJsonBody(req));
 
     if (rateLimit.degradedFrom || rateLimit.storeErrorCode) {
       logger.info("rate_limit.degraded", {
@@ -107,24 +193,39 @@ export default async function handler(req, res) {
       });
     }
 
+    if (body[WAITLIST_HONEYPOT_FIELD]) {
+      logger.complete(202, {
+        outcome: "honeypot_rejected",
+        rateLimitRemaining: rateLimit.remaining,
+        rateLimitStorage: rateLimit.storage,
+      });
+
+      return res.status(202).json({
+        ok: true,
+        lead: {
+          status: "accepted",
+        },
+      });
+    }
+
     const lead = await createWaitlistLead({
-      email: body?.email || "",
-      source: body?.source || "marketing_waitlist_section",
-      locale: body?.locale || req.headers["accept-language"] || "en",
-      userAgent: req.headers["user-agent"] || "unknown",
+      email: body.email,
+      source: body.source,
     });
 
     logger.complete(200, {
-      outcome: "accepted",
+      outcome: lead.wasDeduplicated ? "accepted_duplicate" : "accepted",
       emailHash: logger.redact(lead.email),
-      source: body?.source || "marketing_waitlist_section",
+      source: body.source,
       rateLimitRemaining: rateLimit.remaining,
       rateLimitStorage: rateLimit.storage,
     });
 
     return res.status(200).json({
       ok: true,
-      lead,
+      lead: {
+        status: lead.status,
+      },
     });
   } catch (error) {
     if (error?.rateLimit) {

@@ -28,7 +28,5 @@ export const SITE_CONFIG = {
   },
 };
 
-export const WAITLIST_STORAGE_KEY = "goodlog.waitlist.leads";
-export const WAITLIST_STORAGE_RETENTION_DAYS = 30;
 export const COOKIE_NOTICE_STORAGE_KEY = "goodlog_cookie_notice_v1";
 export const COOKIE_NOTICE_RETENTION_DAYS = 180;

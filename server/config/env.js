@@ -33,6 +33,14 @@ const toBoolean = (value, fallback = false) => {
   return fallback;
 };
 
+const toStringSet = (value) =>
+  new Set(
+    String(value || "")
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean),
+  );
+
 const deriveKvRestConfigFromRedisUrl = (...redisUrls) => {
   for (const rawValue of redisUrls) {
     if (!rawValue) {
@@ -83,6 +91,36 @@ const derivedKvRestConfig = deriveKvRestConfigFromRedisUrl(
   process.env.REDIS_URL,
 );
 
+const resolveAllowedOrigins = () => {
+  const configuredOrigins = toStringSet(process.env.ALLOWED_ORIGINS);
+
+  if (configuredOrigins.size > 0) {
+    return configuredOrigins;
+  }
+
+  const defaultOrigins = new Set([
+    "https://goodlog.app",
+    "https://www.goodlog.app",
+  ]);
+
+  if (deploymentEnvironment !== "production") {
+    defaultOrigins.add("http://localhost:3000");
+    defaultOrigins.add("http://localhost:3001");
+    defaultOrigins.add("http://localhost:4173");
+    defaultOrigins.add("http://127.0.0.1:3000");
+    defaultOrigins.add("http://127.0.0.1:3001");
+    defaultOrigins.add("http://127.0.0.1:4173");
+    defaultOrigins.add("http://127.0.0.1:5173");
+    defaultOrigins.add("http://localhost:5173");
+  }
+
+  if (process.env.VERCEL_URL) {
+    defaultOrigins.add(`https://${process.env.VERCEL_URL}`);
+  }
+
+  return defaultOrigins;
+};
+
 export const serverEnv = {
   nodeEnv: process.env.NODE_ENV || "development",
   vercelEnv: process.env.VERCEL_ENV || "",
@@ -91,8 +129,8 @@ export const serverEnv = {
   isPreview: deploymentEnvironment === "preview",
   isDevelopment: deploymentEnvironment === "development",
   airtablePat: process.env.AIRTABLE_PAT || "",
-  airtableBaseId: process.env.AIRTABLE_BASE_ID || "app4lr2P09G0dLDTC",
-  airtableWaitlistTableId: process.env.AIRTABLE_WAITLIST_TABLE_ID || "tblW8rMaVXZd54FxR",
+  airtableBaseId: process.env.AIRTABLE_BASE_ID || "",
+  airtableWaitlistTableId: process.env.AIRTABLE_WAITLIST_TABLE_ID || "",
   airtableWaitlistType: process.env.AIRTABLE_WAITLIST_TYPE || "Individual",
   airtableWaitlistStatus: process.env.AIRTABLE_WAITLIST_STATUS || "New",
   airtableWaitlistSource: process.env.AIRTABLE_WAITLIST_SOURCE || "Landing page",
@@ -103,4 +141,5 @@ export const serverEnv = {
   sentryEnvironment: process.env.SENTRY_ENVIRONMENT || deploymentEnvironment,
   sentryTracesSampleRate: toNumber(process.env.SENTRY_TRACES_SAMPLE_RATE, 0),
   ignoreRateLimitErrors: toBoolean(process.env.IGNORE_RATE_LIMIT_ERRORS, true),
+  allowedOrigins: resolveAllowedOrigins(),
 };

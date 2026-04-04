@@ -4,9 +4,9 @@ import { Readable } from "node:stream";
 const testEmail =
   process.env.WAITLIST_TEST_EMAIL || `waitlist-smoke-${Date.now()}@goodlog.app`;
 const testSource = process.env.WAITLIST_TEST_SOURCE || "smoke_test_script";
-const testLocale = process.env.WAITLIST_TEST_LOCALE || "en-AE";
 const testUrl = process.env.WAITLIST_TEST_URL || "";
 const testClientIp = process.env.WAITLIST_TEST_IP || `127.0.0.${(Date.now() % 200) + 10}`;
+const testOrigin = process.env.WAITLIST_TEST_ORIGIN || "http://127.0.0.1:3001";
 
 const executeHttpMode = async () => {
   const response = await fetch(testUrl, {
@@ -15,11 +15,12 @@ const executeHttpMode = async () => {
       "Content-Type": "application/json",
       "User-Agent": "goodlog-waitlist-smoke-test",
       "X-Forwarded-For": testClientIp,
+      Origin: testOrigin,
     },
     body: JSON.stringify({
       email: testEmail,
       source: testSource,
-      locale: testLocale,
+      company: "",
     }),
   });
 
@@ -44,7 +45,7 @@ const executeDirectMode = async () => {
   const body = JSON.stringify({
     email: testEmail,
     source: testSource,
-    locale: testLocale,
+    company: "",
   });
 
   const req = Readable.from([body]);
@@ -52,7 +53,7 @@ const executeDirectMode = async () => {
   req.headers = {
     "content-type": "application/json",
     "user-agent": "goodlog-waitlist-smoke-test",
-    "accept-language": testLocale,
+    origin: testOrigin,
     "x-forwarded-for": testClientIp,
   };
 

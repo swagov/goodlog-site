@@ -7,6 +7,7 @@ import { validateEmail } from "../utils/validation";
 
 export const WaitlistSection = () => {
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
   const [status, setStatus] = useState("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [helperMessage, setHelperMessage] = useState(
@@ -29,10 +30,12 @@ export const WaitlistSection = () => {
       const result = await submitWaitlistLead({
         email,
         source: "marketing_waitlist_section",
+        company,
       });
 
       setStatus("success");
       setEmail("");
+      setCompany("");
       setHelperMessage(
         result.mode === "remote"
           ? "You’re on the list. We’ll reach out as soon as early access opens."
@@ -88,6 +91,22 @@ export const WaitlistSection = () => {
             <>
               <div className="glass-panel-soft waitlist-form" style={{ display: "flex", justifyContent: "center", maxWidth: 480, margin: "0 auto", padding: 8, borderRadius: 999 }}>
               <input
+                type="text"
+                name="company"
+                value={company}
+                onChange={(event) => setCompany(event.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  opacity: 0,
+                  pointerEvents: "none",
+                  width: 1,
+                  height: 1,
+                }}
+              />
+              <input
                 className="waitlist-input"
                 type="email"
                 value={email}
@@ -108,6 +127,7 @@ export const WaitlistSection = () => {
                 }}
               />
               <button
+                type="button"
                 onClick={handleSubmit}
                 disabled={status === "submitting"}
                 className="bp-green waitlist-button"

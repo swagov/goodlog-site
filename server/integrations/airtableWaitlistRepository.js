@@ -2,12 +2,24 @@ import { serverEnv } from "../config/env.js";
 
 const AIRTABLE_API_ROOT = "https://api.airtable.com/v0";
 
-export const createAirtableWaitlistRecord = async ({ email, source, locale, userAgent }) => {
-  if (!serverEnv.airtablePat) {
-    const error = new Error("Airtable PAT is not configured on the server.");
+const assertAirtableConfiguration = () => {
+  if (!serverEnv.airtablePat || !serverEnv.airtableBaseId || !serverEnv.airtableWaitlistTableId) {
+    const error = new Error("Waitlist data store is not configured on the server.");
     error.statusCode = 503;
     throw error;
   }
+};
+
+const createAirtableRequestError = (status, code = "AIRTABLE_REQUEST_FAILED") => {
+  const error = new Error("Waitlist data store request failed.");
+  error.statusCode = 502;
+  error.code = code;
+  error.providerStatusCode = status;
+  return error;
+};
+
+export const createAirtableWaitlistRecord = async ({ email }) => {
+  assertAirtableConfiguration();
 
   const response = await fetch(
     `${AIRTABLE_API_ROOT}/${serverEnv.airtableBaseId}/${serverEnv.airtableWaitlistTableId}`,
@@ -25,11 +37,6 @@ export const createAirtableWaitlistRecord = async ({ email, source, locale, user
               Type: serverEnv.airtableWaitlistType,
               Status: serverEnv.airtableWaitlistStatus,
               Source: serverEnv.airtableWaitlistSource,
-              Notes: [
-                `Source: ${source}`,
-                `Locale: ${locale}`,
-                `User Agent: ${userAgent}`,
-              ].join("\n"),
             },
           },
         ],
@@ -38,10 +45,7 @@ export const createAirtableWaitlistRecord = async ({ email, source, locale, user
   );
 
   if (!response.ok) {
-    const responseBody = await response.text();
-    const error = new Error(`Airtable request failed with status ${response.status}: ${responseBody}`);
-    error.statusCode = 502;
-    throw error;
+    throw createAirtableRequestError(response.status);
   }
 
   return response.json();

@@ -1,4 +1,4 @@
-import { COOKIE_NOTICE_RETENTION_DAYS, WAITLIST_STORAGE_KEY, WAITLIST_STORAGE_RETENTION_DAYS } from "../constants/site";
+import { COOKIE_NOTICE_RETENTION_DAYS } from "../constants/site";
 
 const LAST_UPDATED = "April 2026";
 
@@ -96,7 +96,7 @@ export const LEGAL_DOCUMENTS = [
         title: "Security",
         paragraphs: [
           "The goodlog.app website transmits data over secure HTTPS connections. Access to stored waitlist data is restricted, and no payment data is collected or processed on this site.",
-          "If the waitlist API is temporarily unavailable, the site can store a temporary on-device fallback entry so that the request is not immediately lost. That local fallback is limited in retention and is cleared automatically after its expiry window.",
+          "Waitlist submissions are processed through a server-side endpoint with request validation, rate limiting, and abuse controls before they reach our data store.",
         ],
       },
       {
@@ -120,20 +120,13 @@ export const LEGAL_DOCUMENTS = [
               "Remembers that you dismissed the privacy and cookie notice so we do not repeatedly show it on every visit.",
             retention: `${COOKIE_NOTICE_RETENTION_DAYS} days from dismissal.`,
           },
-          {
-            name: WAITLIST_STORAGE_KEY,
-            type: "Local storage fallback",
-            purpose:
-              "Temporarily stores a waitlist request on your device only if the waitlist API cannot be reached, so the request is not lost immediately.",
-            retention: `Up to ${WAITLIST_STORAGE_RETENTION_DAYS} days or until cleared by the browser/user.`,
-          },
         ],
       },
       {
         title: "Managing cookies and storage",
         paragraphs: [
           "You can clear browser cookies and local storage in your browser settings at any time. Disabling analytics-related technologies will not affect the core informational content of the site.",
-          "Clearing local storage may remove your dismissed notice preference and any temporary unsent waitlist fallback entry that was stored on your device.",
+          "Clearing local storage may remove your dismissed notice preference for the privacy notice.",
         ],
       },
       {
