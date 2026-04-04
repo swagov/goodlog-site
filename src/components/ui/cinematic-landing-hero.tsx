@@ -517,6 +517,8 @@ export function CinematicHero({
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isMobile = window.innerWidth < 768;
+    const heroScrollDistance = isMobile ? 2200 : 3600;
+    const heroSnapPoints = isMobile ? [0, 0.34, 0.68, 1] : [0, 0.3, 0.64, 1];
 
     if (prefersReducedMotion) {
       gsap.set(".gsap-reveal", { autoAlpha: 1, clearProps: "all" });
@@ -549,38 +551,45 @@ export function CinematicHero({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: isMobile ? "+=3400" : "+=6200",
+          end: `+=${heroScrollDistance}`,
           pin: true,
-          scrub: 1,
+          scrub: 0.55,
           anticipatePin: 1,
+          fastScrollEnd: true,
+          snap: {
+            snapTo: heroSnapPoints,
+            duration: { min: 0.12, max: 0.28 },
+            delay: 0.04,
+            ease: "power2.out",
+          },
         },
       })
-        .to([".hero-text-wrapper", ".bg-grid-theme"], { scale: 1.12, filter: "blur(20px)", opacity: 0.2, ease: "power2.inOut", duration: 2 }, 0)
-        .to(".main-card", { y: 0, ease: "power3.inOut", duration: 2 }, 0)
-        .to(".main-card", { width: "100%", height: "100%", borderRadius: "0px", ease: "power3.inOut", duration: 1.5 })
+        .to([".hero-text-wrapper", ".bg-grid-theme"], { scale: 1.12, filter: "blur(20px)", opacity: 0.2, ease: "power2.inOut", duration: 1.6 }, 0)
+        .to(".main-card", { y: 0, ease: "power3.inOut", duration: 1.65 }, 0)
+        .to(".main-card", { width: "100%", height: "100%", borderRadius: "0px", ease: "power3.inOut", duration: 1.15 })
         .fromTo(
           ".mockup-scroll-wrapper",
           { y: 300, z: -500, rotationX: 50, rotationY: -30, autoAlpha: 0, scale: isMobile ? 0.72 : 0.6 },
-          { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 2.5 },
-          "-=0.8",
+          { y: 0, z: 0, rotationX: 0, rotationY: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 1.95 },
+          "-=0.55",
         )
-        .fromTo(".phone-widget", { y: 40, autoAlpha: 0, scale: 0.95 }, { y: 0, autoAlpha: 1, scale: 1, stagger: 0.15, ease: "back.out(1.2)", duration: 1.5 }, "-=1.5")
-        .to(".progress-visual", { "--progress": 82, duration: 2, ease: "power3.inOut" }, "-=1.2")
-        .to(".counter-val", { innerHTML: metricValue, snap: { innerHTML: 1 }, duration: 2, ease: "expo.out" }, "-=2.0")
-        .fromTo(".floating-badge", { y: 100, autoAlpha: 0, scale: 0.7, rotationZ: -10 }, { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: "back.out(1.5)", duration: 1.5, stagger: 0.2 }, "-=2.0")
-        .fromTo(".card-left-text", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "power4.out", duration: 1.5 }, "-=1.5")
-        .fromTo(".card-right-text", { x: 50, autoAlpha: 0, scale: 0.8 }, { x: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 1.5 }, "<")
-        .to({}, { duration: isMobile ? 1.2 : 2.3 })
+        .fromTo(".phone-widget", { y: 40, autoAlpha: 0, scale: 0.95 }, { y: 0, autoAlpha: 1, scale: 1, stagger: 0.12, ease: "back.out(1.2)", duration: 1.1 }, "-=1.15")
+        .to(".progress-visual", { "--progress": 82, duration: 1.35, ease: "power3.inOut" }, "-=0.95")
+        .to(".counter-val", { innerHTML: metricValue, snap: { innerHTML: 1 }, duration: 1.35, ease: "expo.out" }, "-=1.35")
+        .fromTo(".floating-badge", { y: 100, autoAlpha: 0, scale: 0.7, rotationZ: -10 }, { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: "back.out(1.5)", duration: 1.05, stagger: 0.14 }, "-=1.2")
+        .fromTo(".card-left-text", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "power4.out", duration: 1.05 }, "-=1.0")
+        .fromTo(".card-right-text", { x: 50, autoAlpha: 0, scale: 0.8 }, { x: 0, autoAlpha: 1, scale: 1, ease: "expo.out", duration: 1.05 }, "<")
+        .to({}, { duration: isMobile ? 0.32 : 0.75 })
         .set(".hero-text-wrapper", { autoAlpha: 0 })
         .set(".cta-wrapper", { autoAlpha: 1 })
-        .to({}, { duration: 1.2 })
+        .to({}, { duration: 0.42 })
         .to([".mockup-scroll-wrapper", ".floating-badge", ".card-left-text", ".card-right-text"], {
           scale: 0.9,
           y: -40,
           z: -200,
           autoAlpha: 0,
           ease: "power3.in",
-          duration: 1.2,
+          duration: 0.92,
           stagger: 0.05,
         })
         .to(".main-card", {
@@ -588,10 +597,10 @@ export function CinematicHero({
           height: isMobile ? "92vh" : "85vh",
           borderRadius: isMobile ? "32px" : "40px",
           ease: "expo.inOut",
-          duration: 1.8,
+          duration: 1.15,
         }, "pullback")
-        .to(".cta-wrapper", { scale: 1, filter: "blur(0px)", ease: "expo.inOut", duration: 1.8 }, "pullback")
-        .to(".main-card", { y: -window.innerHeight - 300, ease: "power3.in", duration: 1.5 });
+        .to(".cta-wrapper", { scale: 1, filter: "blur(0px)", ease: "expo.inOut", duration: 1.15 }, "pullback")
+        .to(".main-card", { y: -window.innerHeight - 300, ease: "power3.in", duration: 1.05 });
     }, containerRef);
 
     return () => {

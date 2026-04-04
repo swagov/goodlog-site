@@ -189,17 +189,7 @@ export const LegalSection = () => {
                 </p>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginTop: "auto" }}>
-                <span
-                  style={{
-                    fontFamily: FONTS.text,
-                    fontSize: 12,
-                    color: "#7a9087",
-                  }}
-                >
-                  Last updated: {document.lastUpdated}
-                </span>
-
+              <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 12, marginTop: "auto" }}>
                 <button type="button" onClick={() => openDocument(document.id)} className="bs legal-read-button">
                   Read policy
                 </button>

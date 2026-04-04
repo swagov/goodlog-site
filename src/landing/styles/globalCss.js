@@ -71,6 +71,8 @@ export const globalCss = `
   .nav-wrap{}
   .nav-panel{}
   .nav-brandmark{}
+  .nav-glow-menu{min-width:0}
+  .mobile-glow-menu{width:100%}
   .nav-cta{}
   .nav-toggle{}
   .mobile-nav-panel{}
@@ -146,9 +148,10 @@ export const globalCss = `
     .nav-brandmark{gap:8px!important}
     .nav-brandmark img{width:26px!important;height:26px!important}
     .nav-brandmark span{font-size:16px!important}
+    .nav-glow-menu{width:100%!important}
     .nav-toggle{width:44px!important;height:44px!important}
     .nav-toggle svg{width:16px!important;height:16px!important}
-    .mobile-nav-panel{margin:8px auto 0!important;padding:14px 0!important;gap:10px!important;border-radius:20px!important}
+    .mobile-nav-panel{margin:8px auto 0!important;padding:14px!important;gap:10px!important;border-radius:20px!important}
     .mobile-nav-link{font-size:14px!important;padding:0 18px!important;min-height:44px!important}
     .nav-cta{padding:11px 16px!important;font-size:13px!important}
     .waitlist-card{padding:26px 18px!important;border-radius:24px!important}
@@ -222,7 +225,7 @@ export const globalCss = `
     .nav-brandmark img{width:24px!important;height:24px!important}
     .nav-brandmark span{font-size:15px!important}
     .nav-toggle svg{width:15px!important;height:15px!important}
-    .mobile-nav-panel{padding:12px 0!important;gap:8px!important;border-radius:18px!important}
+    .mobile-nav-panel{padding:12px!important;gap:8px!important;border-radius:18px!important}
     .mobile-nav-link{font-size:13.5px!important}
     .nav-cta{padding:10px 15px!important;font-size:12.5px!important}
     .waitlist-card{padding:23px 16px!important}
