@@ -225,9 +225,9 @@ export const FOOTER_COLUMNS = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "#privacy" },
-      { label: "Terms", href: "#terms" },
-      { label: "Security", href: "#security" },
+      { label: "Privacy Policy", href: "#privacy" },
+      { label: "Terms of Service", href: "#terms" },
+      { label: "Security & Cookies", href: "#security" },
     ],
   },
 ];

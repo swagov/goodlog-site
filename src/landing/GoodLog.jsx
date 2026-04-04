@@ -1,6 +1,7 @@
 import { globalCss } from "./styles/globalCss";
 import { ComparisonSection } from "./sections/ComparisonSection";
 import { ContactSection } from "./sections/ContactSection";
+import { CookieNotice } from "./components/CookieNotice";
 import { FeaturesSection } from "./sections/FeaturesSection";
 import { FooterSection } from "./sections/FooterSection";
 import { HeroSection } from "./sections/HeroSection";
@@ -18,6 +19,7 @@ export default function GoodLog() {
       <style>{globalCss}</style>
       <NavBar />
       <HeroSection />
+      <CookieNotice />
       <ProblemSection />
       <HowItWorksSection />
       <FeaturesSection />

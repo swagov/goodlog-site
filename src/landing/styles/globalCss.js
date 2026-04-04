@@ -91,6 +91,21 @@ export const globalCss = `
   .footer-links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   .footer-socials{display:flex;gap:10px;flex-wrap:wrap}
+  .legal-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .legal-contact{flex-shrink:0}
+  .legal-body{display:grid;gap:22px;margin-top:24px}
+  .legal-list{display:grid;gap:10px;padding-left:20px;color:#5e756a;font-family:${FONTS.text};font-size:14px;line-height:1.7}
+  .legal-table-wrap{display:grid;gap:10px;margin-top:4px}
+  .legal-table{display:grid;grid-template-columns:1.1fr .8fr 2fr 1fr;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.34);font-family:${FONTS.text};font-size:12.5px;line-height:1.6;color:#536960}
+  .legal-table-cell{display:grid;gap:4px;min-width:0}
+  .legal-cell-label{display:none;font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase;color:#24513b}
+  .legal-cell-value{display:block}
+  .legal-table .legal-cell-value{font-weight:600;color:#1f3028}
+  .legal-table .legal-table-cell:nth-child(n+2) .legal-cell-value{font-weight:400;color:#536960}
+  .legal-table-head{background:rgba(22,101,52,.06);color:#24513b;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+  .cookie-notice-wrap{position:fixed;left:0;right:0;bottom:20px;z-index:80;padding:0 18px;pointer-events:none}
+  .cookie-notice{max-width:1080px;margin:0 auto;padding:18px 20px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;pointer-events:auto;box-shadow:0 28px 60px rgba(63,82,74,.16)}
+  .cookie-notice-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
   @media(max-width:768px){
     .sect{padding:64px 18px}
     .hh{font-size:clamp(2rem,8vw,2.7rem)!important;line-height:1.04!important;letter-spacing:-1.45px!important}
@@ -136,6 +151,17 @@ export const globalCss = `
     .footer-links-grid{gap:20px!important}
     .footer-socials{gap:8px!important}
     .social-pill{padding:0 12px!important;min-height:40px!important;font-size:12px!important}
+    .legal-card-top{flex-direction:column!important}
+    .legal-contact{width:100%!important;justify-content:center!important}
+    .legal-body{gap:18px!important}
+    .legal-table{grid-template-columns:1fr!important;font-size:12px!important;padding:13px 14px!important}
+    .legal-table-cell{gap:3px!important}
+    .legal-cell-label{display:block!important}
+    .legal-table-head{display:none!important}
+    .cookie-notice-wrap{bottom:14px!important;padding:0 16px!important}
+    .cookie-notice{padding:16px!important;border-radius:22px!important;flex-direction:column!important;align-items:flex-start!important}
+    .cookie-notice-actions{width:100%!important;flex-direction:column!important}
+    .cookie-notice-actions a,.cookie-notice-actions button{width:100%!important;justify-content:center!important}
     .fg{grid-template-columns:1fr!important}
     .sg{grid-template-columns:1fr!important}
     .cg{grid-template-columns:1fr!important}
@@ -190,5 +216,6 @@ export const globalCss = `
     .footer-compact{padding:18px 16px 16px!important}
     .social-pill{padding:0 11px!important;min-height:39px!important;font-size:11.5px!important}
     .footer-links-grid{grid-template-columns:1fr!important}
+    .cookie-notice{padding:14px!important;border-radius:20px!important}
   }
 `;

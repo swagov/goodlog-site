@@ -11,6 +11,7 @@ export const SITE_CONFIG = {
   contactEmail: "hello@goodlog.app",
   schoolPilotEmail: "partners@goodlog.app",
   privacyEmail: "privacy@goodlog.app",
+  securityEmail: "security@goodlog.app",
   socialLinks: {
     x: "https://x.com/goodlog_?s=11",
     twitter: "https://x.com/goodlog_?s=11",
@@ -28,3 +29,6 @@ export const SITE_CONFIG = {
 };
 
 export const WAITLIST_STORAGE_KEY = "goodlog.waitlist.leads";
+export const WAITLIST_STORAGE_RETENTION_DAYS = 30;
+export const COOKIE_NOTICE_STORAGE_KEY = "goodlog_cookie_notice_v1";
+export const COOKIE_NOTICE_RETENTION_DAYS = 180;

@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
+import { Analytics } from "@vercel/analytics/react";
 import GoodLog from "./landing/GoodLog";
 import { initializeClientMonitoring } from "./monitoring/sentry.client";
 import "./styles/tailwind.css";
@@ -17,7 +18,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       )}
       showDialog={false}
     >
-      <GoodLog />
+      <>
+        <GoodLog />
+        <Analytics />
+      </>
     </Sentry.ErrorBoundary>
   </React.StrictMode>,
 );
