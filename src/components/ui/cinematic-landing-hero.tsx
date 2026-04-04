@@ -267,14 +267,37 @@ const INJECTED_STYLES = `
       -webkit-backdrop-filter: blur(14px);
   }
 
+  .progress-visual {
+      --progress: 0;
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at center, rgba(5,9,20,1) 58%, transparent 59%),
+        conic-gradient(from -90deg, #3B82F6 calc(var(--progress) * 1%), rgba(255,255,255,0.04) 0);
+      box-shadow:
+        0 15px 25px rgba(0,0,0,0.28),
+        inset 0 1px 1px rgba(255,255,255,0.05);
+  }
+
+  .progress-visual::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(9,18,16,0.98), rgba(10,19,17,0.9));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.03);
+  }
+
   .floating-badge-left {
-      left: -15px;
-      top: 24px;
+      left: -46px;
+      top: 28px;
   }
 
   .floating-badge-right {
-      right: -15px;
-      bottom: 48px;
+      right: -46px;
+      bottom: 54px;
   }
 
   .phone-label {
@@ -316,41 +339,36 @@ const INJECTED_STYLES = `
 
   @media (max-width: 768px) {
       .floating-badge {
-          gap: 10px;
-          padding: 10px 12px;
-          max-width: 144px;
+          gap: 12px;
+          padding: 11px 13px;
       }
 
       .floating-badge-left {
-          left: -78px !important;
+          left: -48px !important;
           top: 14px !important;
-          transform: scale(0.82);
+          transform: scale(0.84);
           transform-origin: left top;
       }
 
       .floating-badge-right {
-          right: -78px !important;
-          bottom: 16px !important;
-          transform: scale(0.82);
+          right: -48px !important;
+          bottom: 18px !important;
+          transform: scale(0.84);
           transform-origin: right bottom;
       }
   }
 
   @media (max-width: 480px) {
-      .floating-badge {
-          max-width: 128px;
-      }
-
       .floating-badge-left {
-          left: -88px !important;
-          top: 8px !important;
-          transform: scale(0.76);
+          left: -56px !important;
+          top: 10px !important;
+          transform: scale(0.8);
       }
 
       .floating-badge-right {
-          right: -88px !important;
-          bottom: 10px !important;
-          transform: scale(0.76);
+          right: -56px !important;
+          bottom: 12px !important;
+          transform: scale(0.8);
       }
   }
 
@@ -404,14 +422,6 @@ const INJECTED_STYLES = `
       box-shadow: 0 0 0 1px rgba(255,255,255,0.05), inset 0 3px 8px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.5);
   }
 
-  .progress-ring {
-      transform: rotate(-90deg);
-      transform-origin: center;
-      stroke-dasharray: 100;
-      stroke-dashoffset: 100;
-      stroke-linecap: round;
-      vector-effect: non-scaling-stroke;
-  }
 `;
 
 export interface CinematicHeroProps extends HTMLAttributes<HTMLDivElement> {
@@ -555,7 +565,7 @@ export function CinematicHero({
           "-=0.8",
         )
         .fromTo(".phone-widget", { y: 40, autoAlpha: 0, scale: 0.95 }, { y: 0, autoAlpha: 1, scale: 1, stagger: 0.15, ease: "back.out(1.2)", duration: 1.5 }, "-=1.5")
-        .to(".progress-ring", { strokeDashoffset: 18, duration: 2, ease: "power3.inOut" }, "-=1.2")
+        .to(".progress-visual", { "--progress": 82, duration: 2, ease: "power3.inOut" }, "-=1.2")
         .to(".counter-val", { innerHTML: metricValue, snap: { innerHTML: 1 }, duration: 2, ease: "expo.out" }, "-=2.0")
         .fromTo(".floating-badge", { y: 100, autoAlpha: 0, scale: 0.7, rotationZ: -10 }, { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: "back.out(1.5)", duration: 1.5, stagger: 0.2 }, "-=2.0")
         .fromTo(".card-left-text", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "power4.out", duration: 1.5 }, "-=1.5")
@@ -685,11 +695,8 @@ export function CinematicHero({
                       </div>
 
                       <div className="phone-widget relative mx-auto mb-6 flex h-44 w-44 items-center justify-center drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]">
-                        <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
-                          <circle cx="88" cy="88" r="64" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" pathLength="100" />
-                          <circle className="progress-ring" cx="88" cy="88" r="64" fill="none" stroke="#3B82F6" strokeWidth="12" pathLength="100" />
-                        </svg>
-                        <div className="z-10 flex flex-col items-center text-center">
+                        <div className="progress-visual" aria-hidden="true" />
+                        <div className="absolute z-10 flex flex-col items-center text-center">
                           <span className="counter-val text-[2.45rem] font-extrabold tracking-[-0.06em] text-white">0</span>
                           <span className="mt-1 text-[8px] font-bold uppercase tracking-[0.16em] text-emerald-100/55">{metricLabel}</span>
                         </div>
