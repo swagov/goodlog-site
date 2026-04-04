@@ -6,7 +6,6 @@ import { FooterSection } from "./sections/FooterSection";
 import { HeroSection } from "./sections/HeroSection";
 import { HowItWorksSection } from "./sections/HowItWorksSection";
 import { LegalSection } from "./sections/LegalSection";
-import { MockupSection } from "./sections/MockupSection";
 import { NavBar } from "./sections/NavBar";
 import { PricingSection } from "./sections/PricingSection";
 import { ProblemSection } from "./sections/ProblemSection";
@@ -19,7 +18,6 @@ export default function GoodLog() {
       <style>{globalCss}</style>
       <NavBar />
       <HeroSection />
-      <MockupSection />
       <ProblemSection />
       <HowItWorksSection />
       <FeaturesSection />

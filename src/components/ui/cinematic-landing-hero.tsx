@@ -81,12 +81,12 @@ const INJECTED_STYLES = `
   }
 
   .hero-brand-wordmark {
-      font-family: ${FONTS.display};
-      font-size: clamp(3.4rem, 5.6vw, 5.8rem);
-      line-height: 0.9;
-      letter-spacing: -0.08em;
-      color: rgba(16, 33, 25, 0.9);
-      text-shadow: 0 14px 26px rgba(78, 94, 86, 0.1);
+      font-family: ${FONTS.text};
+      font-size: clamp(3.2rem, 5.2vw, 5rem);
+      font-weight: 650;
+      line-height: 0.92;
+      letter-spacing: -0.055em;
+      color: rgba(16, 33, 25, 0.94);
   }
 
   .hero-brand-kicker {
@@ -157,9 +157,7 @@ const INJECTED_STYLES = `
       -webkit-text-fill-color: transparent;
       background-clip: text;
       transform: translateZ(0);
-      filter:
-          drop-shadow(0px 10px 20px rgba(78, 94, 86, 0.12))
-          drop-shadow(0px 2px 4px rgba(22, 101, 52, 0.08));
+      filter: drop-shadow(0px 2px 6px rgba(78, 94, 86, 0.04));
   }
 
   .text-card-silver-matte {
@@ -248,6 +246,62 @@ const INJECTED_STYLES = `
           inset 0 1px 1px rgba(255,255,255,0.08),
           inset 0 -1px 1px rgba(0,0,0,0.4);
       border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .phone-surface {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.015) 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.24), inset 0 1px 1px rgba(255,255,255,0.04);
+  }
+
+  .phone-pill {
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.03);
+  }
+
+  .phone-tabbar {
+      background: linear-gradient(180deg, rgba(6,10,9,0.2) 0%, rgba(6,10,9,0.44) 100%);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+  }
+
+  .phone-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(209, 250, 229, 0.42);
+  }
+
+  .phone-value {
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+  }
+
+  .phone-meta {
+      font-size: 10px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: rgba(209, 250, 229, 0.55);
+  }
+
+  .phone-row-title {
+      font-size: 11px;
+      line-height: 1.2;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+  }
+
+  .phone-row-copy {
+      font-size: 10px;
+      line-height: 1.35;
+      color: rgba(209, 250, 229, 0.45);
   }
 
   .floating-ui-badge {
@@ -569,7 +623,7 @@ export function CinematicHero({
                     </div>
 
                     <div className="relative flex h-full w-full flex-col px-5 pb-8 pt-12">
-                      <div className="phone-widget mb-8 flex items-center justify-between">
+                      <div className="phone-widget mb-6 flex items-center justify-between">
                         <div className="flex flex-col">
                           <span className="mb-1 text-[10px] font-bold uppercase tracking-widest text-neutral-400">Today</span>
                           <span className="text-xl font-bold tracking-tight text-white drop-shadow-md">Portfolio</span>
@@ -579,25 +633,57 @@ export function CinematicHero({
                         </div>
                       </div>
 
-                      <div className="phone-widget relative mx-auto mb-8 flex h-44 w-44 items-center justify-center drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]">
+                      <div className="phone-widget relative mx-auto mb-6 flex h-44 w-44 items-center justify-center drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]">
                         <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
                           <circle cx="88" cy="88" r="64" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" />
                           <circle className="progress-ring" cx="88" cy="88" r="64" fill="none" stroke="#3B82F6" strokeWidth="12" />
                         </svg>
                         <div className="z-10 flex flex-col items-center text-center">
-                          <span className="counter-val text-4xl font-extrabold tracking-tighter text-white">0</span>
-                          <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-100/55">{metricLabel}</span>
+                          <span className="counter-val text-[2.45rem] font-extrabold tracking-[-0.06em] text-white">0</span>
+                          <span className="mt-1 text-[8px] font-bold uppercase tracking-[0.16em] text-emerald-100/55">{metricLabel}</span>
                         </div>
                       </div>
 
-                      <div className="space-y-3">
+                      <div className="phone-widget mb-3 grid grid-cols-2 gap-3">
+                        <div className="phone-surface rounded-2xl p-3">
+                          <div className="phone-label mb-1">Hours</div>
+                          <div className="phone-value">142</div>
+                          <div className="phone-meta mt-1">CAS compliant</div>
+                        </div>
+                        <div className="phone-surface rounded-2xl p-3">
+                          <div className="phone-label mb-1">Verified</div>
+                          <div className="phone-value">18</div>
+                          <div className="phone-meta mt-1">This term</div>
+                        </div>
+                      </div>
+
+                      <div className="phone-widget phone-surface mb-3 rounded-[1.35rem] p-3">
+                        <div className="mb-2 flex items-center justify-between">
+                          <div>
+                            <div className="phone-label">Recent activity</div>
+                            <div className="mt-1 text-[15px] font-semibold tracking-[-0.02em] text-white">Beach Cleanup</div>
+                          </div>
+                          <div className="phone-pill rounded-full px-2.5 py-1 text-[10px] font-semibold text-emerald-200">
+                            Verified
+                          </div>
+                        </div>
+                        <div className="mb-3 flex items-center justify-between text-[11px] text-neutral-300/88">
+                          <span>Service</span>
+                          <span>3.5 hours</span>
+                        </div>
+                        <div className="h-2 rounded-full bg-white/8">
+                          <div className="h-full w-[76%] rounded-full bg-gradient-to-r from-emerald-300 via-emerald-400 to-[#ffd6c4]" />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2.5">
                         <div className="phone-widget widget-depth flex items-center rounded-2xl p-3">
                           <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-300/20 bg-gradient-to-br from-emerald-300/16 to-emerald-500/5 shadow-inner">
                             <BadgeCheck className="h-4 w-4 text-emerald-300 drop-shadow-md" aria-hidden="true" />
                           </div>
                           <div className="flex-1">
-                            <div className="mb-2 h-2 w-20 rounded-full bg-neutral-300 shadow-inner" />
-                            <div className="h-1.5 w-12 rounded-full bg-neutral-600 shadow-inner" />
+                            <div className="phone-row-title">Reflection approved</div>
+                            <div className="phone-row-copy mt-1">Coordinator reviewed your entry</div>
                           </div>
                         </div>
                         <div className="phone-widget widget-depth flex items-center rounded-2xl p-3">
@@ -605,13 +691,26 @@ export function CinematicHero({
                             <Check className="h-4 w-4 text-[#ffd6c4] drop-shadow-md" aria-hidden="true" />
                           </div>
                           <div className="flex-1">
-                            <div className="mb-2 h-2 w-16 rounded-full bg-neutral-300 shadow-inner" />
-                            <div className="h-1.5 w-24 rounded-full bg-neutral-600 shadow-inner" />
+                            <div className="phone-row-title">Evidence synced</div>
+                            <div className="phone-row-copy mt-1">Photos and signature attached</div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="absolute bottom-2 left-1/2 h-[4px] w-[120px] -translate-x-1/2 rounded-full bg-white/20 shadow-[0_1px_2px_rgba(0,0,0,0.5)]" />
+                      <div className="phone-widget phone-tabbar absolute bottom-0 left-0 right-0 flex items-center justify-around px-5 pb-6 pt-3">
+                        <div className="flex flex-col items-center gap-1 text-[9px] font-semibold text-white">
+                          <div className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+                          Home
+                        </div>
+                        <div className="flex flex-col items-center gap-1 text-[9px] font-medium text-white/48">
+                          <div className="h-1.5 w-1.5 rounded-full bg-white/24" />
+                          Logs
+                        </div>
+                        <div className="flex flex-col items-center gap-1 text-[9px] font-medium text-white/48">
+                          <div className="h-1.5 w-1.5 rounded-full bg-white/24" />
+                          Profile
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
