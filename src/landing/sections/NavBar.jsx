@@ -17,6 +17,7 @@ export const NavBar = () => {
 
   return (
     <nav
+      className="nav-wrap"
       style={{
         position: "fixed",
         top: 0,
@@ -29,7 +30,7 @@ export const NavBar = () => {
       }}
     >
       <div
-        className="glass-panel"
+        className="glass-panel nav-panel"
         style={{
           maxWidth: 1140,
           margin: "0 auto",
@@ -44,7 +45,7 @@ export const NavBar = () => {
           transition: "all .4s ease",
         }}
       >
-        <BrandMark />
+        <BrandMark className="nav-brandmark" />
         <div className="nl" style={{ display: "flex", alignItems: "center", gap: 28 }}>
           {NAV_LINKS.map((link) => (
             <a
@@ -69,12 +70,12 @@ export const NavBar = () => {
               {link.label}
             </a>
           ))}
-          <a href="#waitlist" className="bp" style={{ padding: "8px 18px", fontSize: 13 }}>
+          <a href="#waitlist" className="bp nav-cta" style={{ padding: "8px 18px", fontSize: 13 }}>
             Join Waitlist
           </a>
         </div>
         <button
-          className="mb"
+          className="mb nav-toggle"
           onClick={() => setIsMobileMenuOpen((value) => !value)}
           aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMobileMenuOpen}
@@ -97,7 +98,7 @@ export const NavBar = () => {
       {isMobileMenuOpen && (
         <div
           id="mobile-navigation-menu"
-          className="glass-panel"
+          className="glass-panel mobile-nav-panel"
           style={{
             maxWidth: 1140,
             margin: "10px auto 0",
@@ -115,6 +116,7 @@ export const NavBar = () => {
               key={link.label}
               href={link.href}
               onClick={() => setIsMobileMenuOpen(false)}
+              className="mobile-nav-link"
               style={{
                 fontFamily: FONTS.text,
                 fontSize: 15,
@@ -125,7 +127,7 @@ export const NavBar = () => {
               {link.label}
             </a>
           ))}
-          <a href="#waitlist" className="bp" onClick={() => setIsMobileMenuOpen(false)}>
+          <a href="#waitlist" className="bp nav-cta" onClick={() => setIsMobileMenuOpen(false)}>
             Join Waitlist
           </a>
         </div>

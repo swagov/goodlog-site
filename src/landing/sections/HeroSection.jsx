@@ -9,6 +9,7 @@ const LazyMeshGradientCanvas = lazy(() =>
 
 export const HeroSection = () => (
   <section
+    className="hero-stage"
     style={{
       position: "relative",
       minHeight: "100vh",
@@ -24,7 +25,7 @@ export const HeroSection = () => (
     <div style={{ position: "absolute", inset: 0, background: "rgba(255,255,255,.2)", pointerEvents: "none" }} />
 
     <div
-      className="glass-panel"
+      className="glass-panel hero-card"
       style={{
         position: "relative",
         zIndex: 2,
@@ -37,6 +38,7 @@ export const HeroSection = () => (
     >
       <div style={{ maxWidth: 760, margin: "0 auto" }}>
         <div
+          className="hero-badge"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -76,7 +78,7 @@ export const HeroSection = () => (
         </h1>
 
         <p
-          className="hsub"
+          className="hsub hero-copy"
           style={{
             fontFamily: FONTS.text,
             fontSize: 19,
@@ -95,7 +97,7 @@ export const HeroSection = () => (
         </p>
 
         <div
-          className="hctas"
+          className="hctas hero-actions"
           style={{
             display: "flex",
             gap: 12,
@@ -112,6 +114,7 @@ export const HeroSection = () => (
         </div>
 
         <p
+          className="hero-meta"
           style={{
             fontFamily: FONTS.text,
             fontSize: 12,

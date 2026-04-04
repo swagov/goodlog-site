@@ -28,7 +28,7 @@ const socialLinks = [
 export const FooterSection = () => (
   <footer style={{ padding: "8px 24px 24px", background: "transparent" }}>
     <div
-      className="glass-panel-soft"
+      className="glass-panel-soft footer-compact"
       style={{
         maxWidth: 1140,
         margin: "0 auto",
@@ -51,7 +51,7 @@ export const FooterSection = () => (
           }}
         >
           <div style={{ display: "grid", gap: 8 }}>
-            <BrandMark labelSize={16} iconSize={24} iconRadius={7} glyphSize={11} />
+            <BrandMark className="footer-brandmark" labelSize={16} iconSize={24} iconRadius={7} glyphSize={11} />
             <span style={{ fontFamily: FONTS.text, fontSize: 13, color: "#6b8177", lineHeight: 1.5 }}>
               Verified student portfolios for schools, partners, and future-ready applications.
             </span>
@@ -124,6 +124,7 @@ export const FooterSection = () => (
           <div className="footer-socials">
             {socialLinks.map((social) => (
               <a
+                className="social-pill"
                 key={social.label}
                 href={social.href}
                 target="_blank"

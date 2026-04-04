@@ -29,6 +29,7 @@ export const SchoolsSection = () => (
         <div>
           <Reveal>
             <span
+              className="section-eyebrow"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -50,6 +51,7 @@ export const SchoolsSection = () => (
 
           <Reveal delay={0.08}>
             <h2
+              className="section-title section-title-lg"
               style={{
                 fontFamily: FONTS.display,
                 fontSize: 46,
@@ -73,6 +75,7 @@ export const SchoolsSection = () => (
 
           <Reveal delay={0.15}>
             <p
+              className="section-lead"
               style={{
                 fontFamily: FONTS.text,
                 fontSize: 16,
@@ -94,6 +97,7 @@ export const SchoolsSection = () => (
               <Reveal key={benefit.title} delay={0.08 + index * 0.05}>
                 <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
                   <div
+                    className="schools-icon"
                     style={{
                       marginTop: 2,
                       flexShrink: 0,
@@ -113,6 +117,7 @@ export const SchoolsSection = () => (
                   </div>
                   <div>
                     <h3
+                      className="card-title"
                       style={{
                         fontFamily: FONTS.display,
                         fontSize: 15.5,
@@ -125,6 +130,7 @@ export const SchoolsSection = () => (
                       {benefit.title}
                     </h3>
                     <p
+                      className="card-copy"
                       style={{
                         fontFamily: FONTS.text,
                         fontSize: 12.5,
@@ -178,6 +184,7 @@ export const SchoolsSection = () => (
 
         <Reveal delay={0.12}>
           <div
+            className="section-card"
             style={{
               position: "relative",
               overflow: "hidden",
@@ -205,8 +212,8 @@ export const SchoolsSection = () => (
             />
 
             <div style={{ position: "relative", zIndex: 1 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-                <div style={{ fontFamily: FONTS.display, fontSize: 22, fontWeight: 700, color: "#fff", letterSpacing: -0.5 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+                <div className="card-title" style={{ fontFamily: FONTS.display, fontSize: 22, fontWeight: 700, color: "#fff", letterSpacing: -0.5 }}>
                   Operational Impact
                 </div>
                 <span
@@ -255,7 +262,7 @@ export const SchoolsSection = () => (
                         {stat.metric}
                       </span>
                     </div>
-                    <div style={{ fontFamily: FONTS.text, fontSize: 13.5, lineHeight: 1.55, color: "rgba(187,202,191,.82)" }}>
+                    <div className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 13.5, lineHeight: 1.55, color: "rgba(187,202,191,.82)" }}>
                       {stat.caption}
                     </div>
                     <div style={{ height: 6, width: "100%", background: "#0e0e0e", borderRadius: 999, overflow: "hidden" }}>
@@ -282,6 +289,7 @@ export const SchoolsSection = () => (
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                     <div
+                      className="schools-icon"
                       style={{
                         width: 48,
                         height: 48,
@@ -313,7 +321,7 @@ export const SchoolsSection = () => (
                       </div>
                     </div>
                   </div>
-                  <p style={{ marginTop: 14, fontFamily: FONTS.text, fontSize: 12.5, lineHeight: 1.6, color: "rgba(187,202,191,.82)" }}>
+                  <p className="card-copy" style={{ marginTop: 14, fontFamily: FONTS.text, fontSize: 12.5, lineHeight: 1.6, color: "rgba(187,202,191,.82)" }}>
                     {SCHOOL_STATS[2].caption}
                   </p>
                 </div>

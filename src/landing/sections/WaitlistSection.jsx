@@ -57,6 +57,7 @@ export const WaitlistSection = () => {
       <div className="sect" style={{ textAlign: "center", position: "relative" }}>
         <Reveal>
           <div
+            className="hero-badge"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -72,21 +73,22 @@ export const WaitlistSection = () => {
             <span style={{ fontFamily: FONTS.text, fontSize: 12, fontWeight: 500, color: "#166534" }}>Early Access</span>
           </div>
         </Reveal>
-        <div className="glass-panel" style={{ maxWidth: 760, margin: "0 auto", padding: "34px 28px", borderRadius: 30, background: "rgba(255,255,255,.26)" }}>
+        <div className="glass-panel waitlist-card" style={{ maxWidth: 760, margin: "0 auto", padding: "34px 28px", borderRadius: 30, background: "rgba(255,255,255,.26)" }}>
           <Reveal delay={0.08}>
-            <h2 style={{ fontFamily: FONTS.display, fontSize: 44, fontWeight: 600, letterSpacing: -2, lineHeight: 1.08, maxWidth: 560, margin: "0 auto 18px" }}>
+            <h2 className="section-title section-title-lg" style={{ fontFamily: FONTS.display, fontSize: 44, fontWeight: 600, letterSpacing: -2, lineHeight: 1.08, maxWidth: 560, margin: "0 auto 18px" }}>
               Start building your portfolio <span style={{ color: "#166534" }}>before everyone else.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
-            <p style={{ fontFamily: FONTS.text, fontSize: 16, color: "#667d73", maxWidth: 420, margin: "0 auto 32px", lineHeight: 1.6 }}>
+            <p className="section-lead" style={{ fontFamily: FONTS.text, fontSize: 16, color: "#667d73", maxWidth: 420, margin: "0 auto 32px", lineHeight: 1.6 }}>
               Join the waitlist for early access. Be first to organize, verify, and present your impact.
             </p>
           </Reveal>
           <Reveal delay={0.22}>
             <>
-              <div className="glass-panel-soft" style={{ display: "flex", justifyContent: "center", maxWidth: 480, margin: "0 auto", padding: 8, borderRadius: 999 }}>
+              <div className="glass-panel-soft waitlist-form" style={{ display: "flex", justifyContent: "center", maxWidth: 480, margin: "0 auto", padding: 8, borderRadius: 999 }}>
               <input
+                className="waitlist-input"
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
@@ -108,7 +110,7 @@ export const WaitlistSection = () => {
               <button
                 onClick={handleSubmit}
                 disabled={status === "submitting"}
-                className="bp-green"
+                className="bp-green waitlist-button"
                 style={{ borderRadius: "0 980px 980px 0", padding: "14px 24px", opacity: status === "submitting" ? 0.72 : 1 }}
               >
                 {status === "submitting" ? "Joining..." : status === "success" ? "✓ Joined" : "Join Waitlist"}

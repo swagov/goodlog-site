@@ -8,8 +8,9 @@ export const BrandMark = ({
   gap = 10,
   labelColor = "#111",
   logoAlt = "GoodLog logo",
+  className = "",
 }) => (
-  <div style={{ display: "flex", alignItems: "center", gap }}>
+  <div className={className} style={{ display: "flex", alignItems: "center", gap }}>
     <div
       style={{
         width: iconSize,

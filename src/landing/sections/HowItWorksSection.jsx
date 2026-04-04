@@ -5,12 +5,12 @@ import { HOW_IT_WORKS_STEPS } from "../data/content";
 export const HowItWorksSection = () => (
   <section id="product" className="sect">
     <Reveal>
-      <p style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
+      <p className="section-eyebrow" style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
         How It Works
       </p>
     </Reveal>
     <Reveal delay={0.08}>
-      <h2 style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 540, marginBottom: 52 }}>
+      <h2 className="section-title" style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 540, marginBottom: 52 }}>
         From scattered activities to a <span style={{ color: "#166534" }}>verified portfolio.</span>
       </h2>
     </Reveal>
@@ -18,6 +18,7 @@ export const HowItWorksSection = () => (
       {HOW_IT_WORKS_STEPS.map((step, index) => (
         <Reveal key={step.number} delay={0.08 * index}>
           <div
+            className="section-card"
             style={{
               padding: "28px 22px",
               borderRadius: 18,
@@ -37,14 +38,14 @@ export const HowItWorksSection = () => (
               event.currentTarget.style.boxShadow = "none";
             }}
           >
-            <div style={{ color: "#166534", marginBottom: 14 }}>{step.icon}</div>
+            <div className="card-icon" style={{ color: "#166534", marginBottom: 14 }}>{step.icon}</div>
             <div style={{ fontFamily: FONTS.mono, fontSize: 10.5, color: "#ccc", letterSpacing: 1, marginBottom: 6 }}>
               {step.number}
             </div>
-            <div style={{ fontFamily: FONTS.display, fontSize: 17, fontWeight: 600, color: "#111", marginBottom: 8, letterSpacing: -0.3 }}>
+            <div className="card-title" style={{ fontFamily: FONTS.display, fontSize: 17, fontWeight: 600, color: "#111", marginBottom: 8, letterSpacing: -0.3 }}>
               {step.title}
             </div>
-            <p style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#667d73", lineHeight: 1.55, letterSpacing: -0.1 }}>
+            <p className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#667d73", lineHeight: 1.55, letterSpacing: -0.1 }}>
               {step.description}
             </p>
           </div>

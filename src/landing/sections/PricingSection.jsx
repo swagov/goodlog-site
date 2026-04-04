@@ -36,17 +36,17 @@ const pricingCards = [
 export const PricingSection = () => (
   <section id="pricing" className="sect">
     <Reveal>
-      <p style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
+      <p className="section-eyebrow" style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
         Pricing
       </p>
     </Reveal>
     <Reveal delay={0.08}>
-      <h2 style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 580, marginBottom: 18 }}>
+      <h2 className="section-title" style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 580, marginBottom: 18 }}>
         Clear pricing for launch. <span style={{ color: "#166534" }}>No guesswork.</span>
       </h2>
     </Reveal>
     <Reveal delay={0.15}>
-      <p style={{ fontFamily: FONTS.text, fontSize: 16, lineHeight: 1.65, color: "#667d73", maxWidth: 560, marginBottom: 40 }}>
+      <p className="section-lead" style={{ fontFamily: FONTS.text, fontSize: 16, lineHeight: 1.65, color: "#667d73", maxWidth: 560, marginBottom: 40 }}>
         Students start free. Schools and ecosystem partners onboard through a guided pilot so reporting, permissions,
         and workflows fit the program from day one.
       </p>
@@ -54,19 +54,19 @@ export const PricingSection = () => (
     <div className="pg" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 18 }}>
       {pricingCards.map((card, index) => (
         <Reveal key={card.title} delay={0.08 * index}>
-          <div className="glass-panel" style={{ padding: 28, borderRadius: 24, height: "100%" }}>
+          <div className="glass-panel section-card" style={{ padding: 28, borderRadius: 24, height: "100%" }}>
             <div style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.2, color: "#6c8077", fontWeight: 700, marginBottom: 10 }}>
               {card.title}
             </div>
             <div style={{ fontFamily: FONTS.display, fontSize: 42, fontWeight: 700, color: "#102119", letterSpacing: -1.6, marginBottom: 10 }}>
               {card.price}
             </div>
-            <p style={{ fontFamily: FONTS.text, fontSize: 14, lineHeight: 1.6, color: "#667d73", marginBottom: 22 }}>
+            <p className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 14, lineHeight: 1.6, color: "#667d73", marginBottom: 22 }}>
               {card.description}
             </p>
             <div style={{ display: "grid", gap: 10, marginBottom: 24 }}>
               {card.bullets.map((bullet) => (
-                <div key={bullet} style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#203129" }}>
+                <div key={bullet} className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#203129" }}>
                   {bullet}
                 </div>
               ))}

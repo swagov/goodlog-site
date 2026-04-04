@@ -52,14 +52,90 @@ export const globalCss = `
   .glass-section{position:relative}
   .glass-section::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,.06));pointer-events:none}
   .sect{padding:120px 24px;max-width:1140px;margin:0 auto}
+  .section-eyebrow{}
+  .section-title{}
+  .section-title-lg{}
+  .section-lead{}
+  .section-card{}
+  .card-title{}
+  .card-copy{}
+  .card-icon{}
+  .hero-card{}
+  .hero-badge{}
+  .hero-copy{}
+  .hero-meta{}
+  .hero-actions{}
+  .hero-stage{}
+  .trust-shell{}
+  .trust-brand{}
+  .nav-wrap{}
+  .nav-panel{}
+  .nav-brandmark{}
+  .nav-cta{}
+  .nav-toggle{}
+  .mobile-nav-panel{}
+  .mobile-nav-link{}
+  .mockup-stage{}
+  .mobile-mockup-card{}
+  .mobile-mockup-title{}
+  .mobile-mockup-meta{}
+  .mobile-mockup-row{}
+  .schools-icon{}
+  .social-pill{}
+  .waitlist-card{}
+  .waitlist-form{}
+  .waitlist-input{}
+  .waitlist-button{}
+  .footer-compact{}
   .footer-top{display:grid;grid-template-columns:1fr;gap:20px}
   .footer-links-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
   .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
   .footer-socials{display:flex;gap:10px;flex-wrap:wrap}
   @media(max-width:768px){
-    .sect{padding:80px 20px}
-    .hh{font-size:36px!important}
-    .hsub{font-size:15px!important}
+    .sect{padding:64px 18px}
+    .hh{font-size:clamp(2rem,8vw,2.7rem)!important;line-height:1.04!important;letter-spacing:-1.45px!important}
+    .hsub,.hero-copy{font-size:14px!important;line-height:1.55!important;margin-bottom:24px!important;max-width:480px!important}
+    .hero-meta{margin-top:14px!important;font-size:11px!important}
+    .section-eyebrow{margin-bottom:10px!important}
+    .section-title{font-size:clamp(1.82rem,6vw,2.15rem)!important;line-height:1.1!important;letter-spacing:-1px!important;margin-bottom:14px!important}
+    .section-title-lg{font-size:clamp(2rem,6.7vw,2.35rem)!important;line-height:1.06!important;letter-spacing:-1.15px!important}
+    .section-lead{font-size:14px!important;line-height:1.56!important;margin-bottom:24px!important}
+    .section-card{padding:21px 17px!important;border-radius:16px!important}
+    .card-title{font-size:14px!important;margin-bottom:6px!important}
+    .card-copy{font-size:12.6px!important;line-height:1.5!important}
+    .card-icon{margin-bottom:11px!important}
+    .card-icon svg,.section-card svg,.schools-icon svg,.social-pill svg{width:18px!important;height:18px!important}
+    .hero-stage{min-height:90svh!important;min-height:90vh!important;padding-top:90px!important;padding-bottom:26px!important}
+    .hero-card{padding:26px 21px!important;border-radius:26px!important;max-width:700px!important}
+    .hero-badge{margin-bottom:18px!important}
+    .hero-actions{gap:10px!important}
+    .hero-actions a{padding:13px 20px!important;font-size:13.5px!important}
+    .mockup-stage{padding:0 18px 76px!important}
+    .mobile-mockup-card{width:256px!important;padding:16px!important;border-radius:18px!important}
+    .mobile-mockup-title{font-size:14px!important}
+    .mobile-mockup-meta{font-size:11px!important;margin-bottom:12px!important}
+    .mobile-mockup-row{padding:8px 0!important;font-size:12.5px!important}
+    .trust-shell{padding:22px 18px!important;margin-bottom:52px!important;border-radius:22px!important}
+    .trust-brand{font-size:12.5px!important}
+    .nav-wrap{padding:12px 18px 0!important}
+    .nav-panel{padding:11px 14px!important;border-radius:20px!important}
+    .nav-brandmark{gap:8px!important}
+    .nav-brandmark img{width:26px!important;height:26px!important}
+    .nav-brandmark span{font-size:16px!important}
+    .nav-toggle{width:44px!important;height:44px!important}
+    .nav-toggle svg{width:16px!important;height:16px!important}
+    .mobile-nav-panel{margin:8px auto 0!important;padding:14px 0!important;gap:10px!important;border-radius:20px!important}
+    .mobile-nav-link{font-size:14px!important;padding:0 18px!important;min-height:44px!important}
+    .nav-cta{padding:11px 16px!important;font-size:13px!important}
+    .waitlist-card{padding:26px 18px!important;border-radius:24px!important}
+    .waitlist-form{padding:6px!important}
+    .waitlist-input{padding:12px 15px!important;font-size:13px!important}
+    .waitlist-button{padding:12px 17px!important;font-size:13px!important}
+    .footer-compact{padding:20px 18px 18px!important;border-radius:24px!important}
+    .footer-top{gap:16px!important}
+    .footer-links-grid{gap:20px!important}
+    .footer-socials{gap:8px!important}
+    .social-pill{padding:0 12px!important;min-height:40px!important;font-size:12px!important}
     .fg{grid-template-columns:1fr!important}
     .sg{grid-template-columns:1fr!important}
     .cg{grid-template-columns:1fr!important}
@@ -76,7 +152,43 @@ export const globalCss = `
     .footer-bottom{flex-direction:column!important;align-items:flex-start!important}
   }
   @media(max-width:480px){
-    .hh{font-size:28px!important}
+    .sect{padding:54px 16px}
+    .hh{font-size:clamp(1.72rem,7vw,2rem)!important;line-height:1.03!important;letter-spacing:-1px!important}
+    .hsub,.hero-copy{font-size:13px!important;line-height:1.5!important;margin-bottom:22px!important}
+    .hero-meta{font-size:10.5px!important}
+    .section-title{font-size:clamp(1.62rem,6vw,1.9rem)!important;line-height:1.09!important;letter-spacing:-.8px!important}
+    .section-title-lg{font-size:clamp(1.78rem,6.5vw,2.08rem)!important;letter-spacing:-.95px!important}
+    .section-lead{font-size:13px!important;line-height:1.52!important;margin-bottom:22px!important}
+    .section-card{padding:18px 15px!important;border-radius:15px!important}
+    .card-title{font-size:13.5px!important}
+    .card-copy{font-size:12.25px!important;line-height:1.48!important}
+    .card-icon svg,.section-card svg,.schools-icon svg,.social-pill svg{width:17px!important;height:17px!important}
+    .hero-stage{min-height:88svh!important;min-height:88vh!important;padding-top:84px!important;padding-bottom:20px!important}
+    .hero-card{padding:22px 17px!important}
+    .hero-badge{padding:6px 14px!important;margin-bottom:16px!important}
+    .hero-actions{gap:9px!important}
+    .hero-actions a{padding:12px 17px!important;font-size:12.5px!important}
+    .mockup-stage{padding:0 16px 68px!important}
+    .mobile-mockup-card{width:238px!important;padding:14px!important;border-radius:17px!important}
+    .mobile-mockup-title{font-size:13.5px!important}
+    .mobile-mockup-meta{font-size:10.5px!important}
+    .mobile-mockup-row{padding:7px 0!important;font-size:12px!important}
+    .trust-shell{padding:20px 16px!important;margin-bottom:36px!important}
+    .trust-brand{font-size:12px!important}
+    .nav-wrap{padding:10px 16px 0!important}
+    .nav-panel{padding:10px 12px!important;border-radius:18px!important}
+    .nav-brandmark img{width:24px!important;height:24px!important}
+    .nav-brandmark span{font-size:15px!important}
+    .nav-toggle svg{width:15px!important;height:15px!important}
+    .mobile-nav-panel{padding:12px 0!important;gap:8px!important;border-radius:18px!important}
+    .mobile-nav-link{font-size:13.5px!important}
+    .nav-cta{padding:10px 15px!important;font-size:12.5px!important}
+    .waitlist-card{padding:23px 16px!important}
+    .waitlist-form{padding:5px!important}
+    .waitlist-input{padding:10px 13px!important;font-size:12.5px!important}
+    .waitlist-button{padding:10px 15px!important;font-size:12.5px!important}
+    .footer-compact{padding:18px 16px 16px!important}
+    .social-pill{padding:0 11px!important;min-height:39px!important;font-size:11.5px!important}
     .footer-links-grid{grid-template-columns:1fr!important}
   }
 `;
