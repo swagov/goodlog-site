@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import * as Sentry from "@sentry/react";
 import GoodLog from "./landing/GoodLog";
 import { initializeClientMonitoring } from "./monitoring/sentry.client";
+import "./styles/tailwind.css";
 
 initializeClientMonitoring();
 
