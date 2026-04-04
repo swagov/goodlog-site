@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 interface Project {
@@ -19,13 +19,18 @@ interface AnimatedFolderProps {
 interface ProjectCardProps {
   image: string;
   delay: number;
-  isVisible: boolean;
+  progress: number;
   index: number;
 }
+
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const mix = (from: number, to: number, progress: number) => from + (to - from) * progress;
 
 export function AnimatedFolder({ title, description, projects, className }: AnimatedFolderProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [canHover, setCanHover] = useState(true);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -42,11 +47,36 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
     return () => mediaQuery.removeListener(syncCanHover);
   }, []);
 
-  const isOpen = canHover ? isHovered : true;
-  const isInteractive = canHover ? isHovered : false;
+  useEffect(() => {
+    if (typeof window === "undefined" || canHover || !rootRef.current) {
+      return;
+    }
+
+    const thresholds = Array.from({ length: 21 }, (_, index) => index / 20);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+
+        const nextProgress = clamp((entry.intersectionRatio - 0.08) / 0.5);
+        setScrollProgress(nextProgress);
+      },
+      {
+        threshold: thresholds,
+        rootMargin: "0px 0px -8% 0px",
+      },
+    );
+
+    observer.observe(rootRef.current);
+    return () => observer.disconnect();
+  }, [canHover]);
+
+  const openProgress = canHover ? (isHovered ? 1 : 0) : scrollProgress;
+  const isInteractive = canHover ? isHovered : openProgress > 0.18;
 
   return (
     <div
+      ref={rootRef}
       className={cn(
         "relative flex flex-col items-center justify-center overflow-hidden rounded-[1.85rem] border border-white/10 bg-card p-8 text-card-foreground shadow-[0_22px_56px_rgba(0,0,0,0.18)] backdrop-blur-xl",
         "transition-all duration-500 ease-out hover:border-white/16 hover:shadow-2xl",
@@ -75,7 +105,7 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
         style={{
           background:
             "radial-gradient(circle at 50% 72%, rgba(212, 169, 95, 0.22) 0%, rgba(212, 169, 95, 0.06) 34%, transparent 72%)",
-          opacity: isOpen ? 1 : 0.56,
+          opacity: mix(0.56, 1, openProgress),
         }}
       />
 
@@ -85,7 +115,7 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
           className="absolute h-24 w-32 rounded-lg bg-folder-back shadow-md"
           style={{
             transformOrigin: "bottom center",
-            transform: isOpen ? "rotateX(-15deg) translateZ(0)" : "rotateX(0deg) translateZ(0)",
+            transform: `rotateX(${mix(0, -15, openProgress)}deg) translateZ(0)`,
             transition: "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             zIndex: 10,
             boxShadow: "0 16px 30px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.2)",
@@ -99,7 +129,7 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
             top: "calc(50% - 48px - 12px)",
             left: "calc(50% - 64px + 16px)",
             transformOrigin: "bottom center",
-            transform: isOpen ? "rotateX(-25deg) translateY(-2px) translateZ(0)" : "rotateX(0deg) translateZ(0)",
+            transform: `rotateX(${mix(0, -25, openProgress)}deg) translateY(${mix(0, -2, openProgress)}px) translateZ(0)`,
             transition: "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             zIndex: 10,
             boxShadow: "0 8px 18px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.18)",
@@ -115,11 +145,11 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
             zIndex: 20,
             willChange: "transform",
           }}
-        >
-          {projects.slice(0, 3).map((project, index) => (
-            <ProjectCard key={project.id} image={project.image} delay={index * 80} isVisible={isOpen} index={index} />
-          ))}
-        </div>
+          >
+            {projects.slice(0, 3).map((project, index) => (
+              <ProjectCard key={project.id} image={project.image} delay={index * 80} progress={openProgress} index={index} />
+            ))}
+          </div>
 
         <div
           aria-hidden="true"
@@ -127,7 +157,7 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
           style={{
             top: "calc(50% - 48px + 4px)",
             transformOrigin: "bottom center",
-            transform: isOpen ? "rotateX(25deg) translateY(8px) translateZ(0)" : "rotateX(0deg) translateZ(0)",
+            transform: `rotateX(${mix(0, 25, openProgress)}deg) translateY(${mix(0, 8, openProgress)}px) translateZ(0)`,
             transition: "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             zIndex: 30,
             boxShadow: "0 24px 32px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.26)",
@@ -141,7 +171,7 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
             top: "calc(50% - 48px + 4px)",
             background: "linear-gradient(135deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0.06) 38%, transparent 62%)",
             transformOrigin: "bottom center",
-            transform: isOpen ? "rotateX(25deg) translateY(8px) translateZ(0)" : "rotateX(0deg) translateZ(0)",
+            transform: `rotateX(${mix(0, 25, openProgress)}deg) translateY(${mix(0, 8, openProgress)}px) translateZ(0)`,
             transition: "transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             zIndex: 31,
           }}
@@ -171,18 +201,17 @@ export function AnimatedFolder({ title, description, projects, className }: Anim
   );
 }
 
-function ProjectCard({ image, delay, isVisible, index }: ProjectCardProps) {
+function ProjectCard({ image, delay, progress, index }: ProjectCardProps) {
   const rotations = [-12, 0, 12];
   const translations = [-55, 0, 55];
+  const visibleProgress = clamp(progress);
 
   return (
     <div
       className="absolute h-28 w-20 overflow-hidden rounded-lg border border-border bg-card shadow-xl"
       style={{
-        transform: isVisible
-          ? `translateY(-90px) translateX(${translations[index]}px) rotate(${rotations[index]}deg) scale(1)`
-          : "translateY(0px) translateX(0px) rotate(0deg) scale(0.5)",
-        opacity: isVisible ? 1 : 0,
+        transform: `translateY(${mix(0, -90, visibleProgress)}px) translateX(${mix(0, translations[index], visibleProgress)}px) rotate(${mix(0, rotations[index], visibleProgress)}deg) scale(${mix(0.5, 1, visibleProgress)})`,
+        opacity: visibleProgress,
         transition: `all 600ms cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms`,
         zIndex: 10 - index,
         left: "-40px",
