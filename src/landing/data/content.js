@@ -175,27 +175,28 @@ export const SCHOOL_BENEFITS = [
 
 export const SCHOOL_STATS = [
   {
-    metric: "142",
-    label: "Student Engagement",
-    caption: "Average student hours tracked per academic year.",
-    progress: "75%",
+    metric: "Unified",
+    label: "Activity Visibility",
+    caption: "One structured place for coordinators to review logs, reflections, and supporting evidence.",
+    progress: "84%",
   },
   {
-    metric: "94%",
-    label: "Partner Verification",
-    caption: "Activities verified by partner organizations.",
-    progress: "94%",
+    metric: "Faster",
+    label: "Approval Flow",
+    caption: "Designed to reduce manual back-and-forth between students, supervisors, and school staff.",
+    progress: "78%",
   },
   {
-    metric: "3×",
-    label: "Compliance Workflow",
+    metric: "Cleaner",
+    label: "Reporting Workflow",
     caption:
-      "Compared to traditional manual tracking methods, institutional reporting cycles are reduced from weeks to minutes.",
+      "Built to make institutional reporting and moderation prep more structured than spreadsheet-based workflows.",
   },
 ];
 
 export const INSTITUTIONAL_PROOF = {
-  trustLabel: "Trusted by 45+ IB World Schools",
+  trustLabel: "Designed for pilot-ready school workflows",
+  trustCaption: "Shaped around early conversations with coordinators, school operators, and ecosystem partners ahead of launch.",
   avatars: [
     { initials: "SA", background: "linear-gradient(135deg, #3b3b3a, #1f1f1f)" },
     { initials: "IE", background: "linear-gradient(135deg, #24513b, #12271c)" },

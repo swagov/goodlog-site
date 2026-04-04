@@ -229,7 +229,7 @@ export const SchoolsSection = () => (
                     borderRadius: 999,
                   }}
                 >
-                  Live Data
+                  Platform Preview
                 </span>
               </div>
 
@@ -252,7 +252,7 @@ export const SchoolsSection = () => (
                       <span
                         style={{
                           fontFamily: FONTS.display,
-                          fontSize: 36,
+                          fontSize: stat.metric.length > 6 ? 28 : 32,
                           fontWeight: 800,
                           color: "#fff",
                           letterSpacing: -1.4,
@@ -326,7 +326,7 @@ export const SchoolsSection = () => (
                   </p>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 10, borderTop: "1px solid rgba(60,74,66,.22)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 10, borderTop: "1px solid rgba(60,74,66,.22)" }}>
                   <div style={{ display: "flex", marginRight: 2 }}>
                     {INSTITUTIONAL_PROOF.avatars.map((avatar, index) => (
                       <div
@@ -351,9 +351,14 @@ export const SchoolsSection = () => (
                       </div>
                     ))}
                   </div>
-                  <span style={{ fontFamily: FONTS.text, fontSize: 12, color: "rgba(187,202,191,.82)" }}>
-                    {INSTITUTIONAL_PROOF.trustLabel}
-                  </span>
+                  <div style={{ display: "grid", gap: 2 }}>
+                    <span style={{ fontFamily: FONTS.text, fontSize: 12, fontWeight: 600, color: "rgba(226,235,230,.88)" }}>
+                      {INSTITUTIONAL_PROOF.trustLabel}
+                    </span>
+                    <span style={{ fontFamily: FONTS.text, fontSize: 11.5, lineHeight: 1.5, color: "rgba(152,171,159,.82)" }}>
+                      {INSTITUTIONAL_PROOF.trustCaption}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

@@ -8,6 +8,8 @@ export const LEGAL_DOCUMENTS = [
     eyebrow: "Privacy Policy",
     title: "GoodLog — Privacy Policy",
     lastUpdated: LAST_UPDATED,
+    summary:
+      "What we collect, why we collect it, and how waitlist and analytics data are handled before launch.",
     intro:
       "We collect the minimum data necessary to operate the goodlog.app website and prepare the GoodLog platform for launch.",
     sections: [
@@ -47,6 +49,8 @@ export const LEGAL_DOCUMENTS = [
     eyebrow: "Terms of Service",
     title: "GoodLog — Terms of Service",
     lastUpdated: LAST_UPDATED,
+    summary:
+      "The current rules for using the site, joining the waitlist, and interacting with GoodLog content before launch.",
     intro:
       "This website, goodlog.app, is an informational landing page. At this stage users may view information about the product and add their email address to the waitlist.",
     sections: [
@@ -83,6 +87,8 @@ export const LEGAL_DOCUMENTS = [
     eyebrow: "Security & Cookie Policy",
     title: "GoodLog — Security & Cookie Policy",
     lastUpdated: LAST_UPDATED,
+    summary:
+      "Security posture, browser storage, privacy-friendly analytics, and the technologies currently used on the site.",
     intro:
       "We aim to operate goodlog.app with a security-first posture and clear disclosure of the browser technologies currently used on the site.",
     sections: [
