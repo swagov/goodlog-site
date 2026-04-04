@@ -1,7 +1,7 @@
 "use client";
 
 import React, { type HTMLAttributes, useEffect, useRef } from "react";
-import { Apple, BadgeCheck, Check, Flame, Handshake, Play } from "lucide-react";
+import { BadgeCheck, Check, Flame, Handshake } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
@@ -34,6 +34,89 @@ const INJECTED_STYLES = `
   .hero-copy-tone {
       color: var(--hero-copy);
       font-family: ${FONTS.text};
+  }
+
+  .hero-button-minimal {
+      min-width: 190px;
+      padding: 16px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.46);
+      background: linear-gradient(180deg, rgba(255,255,255,0.48), rgba(255,255,255,0.26));
+      box-shadow: 0 18px 38px rgba(78,94,86,0.12), inset 0 1px 1px rgba(255,255,255,0.85);
+      color: #102119;
+      font-family: ${FONTS.text};
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.16px;
+      text-decoration: none;
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      transition: transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s ease, background .28s ease;
+  }
+
+  .hero-button-minimal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 42px rgba(78,94,86,0.16), inset 0 1px 1px rgba(255,255,255,0.9);
+  }
+
+  .hero-button-primary {
+      background: linear-gradient(135deg, rgba(23,101,82,.92), rgba(46,126,105,.82));
+      border-color: rgba(255,255,255,.22);
+      color: #fff;
+      box-shadow: 0 20px 42px rgba(22,101,52,.2);
+  }
+
+  .hero-button-secondary {
+      background: rgba(255,255,255,.36);
+      color: #1c3128;
+  }
+
+  .hero-card-layout {
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr) minmax(0, 0.72fr);
+  }
+
+  .hero-brand-lockup {
+      align-self: flex-start;
+      padding-top: 36px;
+  }
+
+  .hero-brand-wordmark {
+      font-family: ${FONTS.display};
+      font-size: clamp(3.4rem, 5.6vw, 5.8rem);
+      line-height: 0.9;
+      letter-spacing: -0.08em;
+      color: rgba(16, 33, 25, 0.9);
+      text-shadow: 0 14px 26px rgba(78, 94, 86, 0.1);
+  }
+
+  .hero-brand-kicker {
+      font-family: ${FONTS.text};
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(28, 49, 40, 0.55);
+      margin-bottom: 10px;
+      text-align: right;
+  }
+
+  .hero-copy-cluster {
+      max-width: 27rem;
+  }
+
+  @media (max-width: 1024px) {
+      .hero-card-layout {
+          grid-template-columns: 1fr;
+      }
+
+      .hero-brand-lockup {
+          align-self: center;
+          padding-top: 0;
+          text-align: center;
+      }
+
+      .hero-brand-kicker {
+          text-align: center;
+      }
   }
 
   .hero-atmosphere {
@@ -432,28 +515,20 @@ export function CinematicHero({
         <p className="hero-copy-tone mx-auto mb-12 max-w-xl text-lg font-normal leading-relaxed md:text-xl">
           {ctaDescription}
         </p>
-        <div className="flex flex-col gap-6 sm:flex-row">
+        <div className="flex flex-col gap-4 sm:flex-row">
           <a
             href={primaryCtaHref}
             aria-label={primaryCtaLabel}
-            className="bp group flex items-center justify-center gap-3 px-8 py-4 focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2"
+            className="hero-button-minimal hero-button-primary flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2"
           >
-            <Apple className="h-8 w-8 transition-transform group-hover:scale-105" aria-hidden="true" />
-            <div className="text-left">
-              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-white/70">Get started</div>
-              <div className="text-xl font-bold leading-none tracking-tight">{primaryCtaLabel}</div>
-            </div>
+            {primaryCtaLabel}
           </a>
           <a
             href={secondaryCtaHref}
             aria-label={secondaryCtaLabel}
-            className="bs group flex items-center justify-center gap-3 px-8 py-4 focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2 focus:ring-offset-[#f7f7f2]"
+            className="hero-button-minimal hero-button-secondary flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2 focus:ring-offset-[#f7f7f2]"
           >
-            <Play className="h-7 w-7 transition-transform group-hover:scale-105" aria-hidden="true" />
-            <div className="text-left">
-              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-[#1c3128]/65">Explore</div>
-              <div className="text-xl font-bold leading-none tracking-tight">{secondaryCtaLabel}</div>
-            </div>
+            {secondaryCtaLabel}
           </a>
         </div>
       </div>
@@ -465,15 +540,18 @@ export function CinematicHero({
         >
           <div className="card-sheen" aria-hidden="true" />
 
-          <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-evenly px-4 py-6 lg:grid lg:grid-cols-3 lg:gap-8 lg:px-12 lg:py-0">
-            <div className="card-right-text gsap-reveal order-1 z-20 flex w-full justify-center lg:order-3 lg:justify-end">
-              <h2 className="hero-display text-card-silver-matte text-5xl font-black uppercase tracking-tighter md:text-[5rem] lg:text-[8rem]">
-                {brandName}
-              </h2>
+          <div className="hero-card-layout relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-evenly px-4 py-6 lg:grid lg:gap-10 lg:px-12 lg:py-0">
+            <div className="card-right-text hero-brand-lockup gsap-reveal order-1 z-20 flex w-full justify-center lg:order-3 lg:justify-end">
+              <div className="max-w-[220px] lg:max-w-[240px] xl:max-w-[280px]">
+                <div className="hero-brand-kicker">Student portfolio OS</div>
+                <h2 className="hero-brand-wordmark">
+                  {brandName}
+                </h2>
+              </div>
             </div>
 
             <div className="mockup-scroll-wrapper order-2 relative z-10 flex h-[380px] w-full items-center justify-center lg:order-2 lg:h-[600px]" style={{ perspective: "1000px" }}>
-              <div className="relative flex h-full w-full scale-[0.65] items-center justify-center md:scale-[0.82] lg:scale-100">
+              <div className="relative flex h-full w-full scale-[0.65] items-center justify-center md:scale-[0.82] lg:scale-[0.94] xl:scale-100">
                 <div
                   ref={mockupRef}
                   className="iphone-bezel relative flex h-[580px] w-[280px] flex-col rounded-[3rem] will-change-transform"
@@ -560,7 +638,7 @@ export function CinematicHero({
               </div>
             </div>
 
-            <div className="card-left-text gsap-reveal order-3 z-20 flex w-full flex-col justify-center px-4 text-center lg:order-1 lg:px-0 lg:text-left">
+            <div className="card-left-text hero-copy-cluster gsap-reveal order-3 z-20 flex w-full flex-col justify-center px-4 text-center lg:order-1 lg:px-0 lg:text-left">
               <h3 className="hero-display mb-2 text-2xl font-bold tracking-tight text-[#102119] md:text-3xl lg:mb-5 lg:text-4xl">
                 {cardHeading}
               </h3>

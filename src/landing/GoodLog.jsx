@@ -11,7 +11,6 @@ import { NavBar } from "./sections/NavBar";
 import { PricingSection } from "./sections/PricingSection";
 import { ProblemSection } from "./sections/ProblemSection";
 import { SchoolsSection } from "./sections/SchoolsSection";
-import { TrustSection } from "./sections/TrustSection";
 import { WaitlistSection } from "./sections/WaitlistSection";
 
 export default function GoodLog() {
@@ -20,7 +19,6 @@ export default function GoodLog() {
       <style>{globalCss}</style>
       <NavBar />
       <HeroSection />
-      <TrustSection />
       <MockupSection />
       <ProblemSection />
       <HowItWorksSection />
