@@ -267,6 +267,16 @@ const INJECTED_STYLES = `
       -webkit-backdrop-filter: blur(14px);
   }
 
+  .floating-badge-left {
+      left: -15px;
+      top: 24px;
+  }
+
+  .floating-badge-right {
+      right: -15px;
+      bottom: 48px;
+  }
+
   .phone-label {
       font-size: 9px;
       font-weight: 700;
@@ -302,6 +312,46 @@ const INJECTED_STYLES = `
       font-size: 10px;
       line-height: 1.35;
       color: rgba(209, 250, 229, 0.45);
+  }
+
+  @media (max-width: 768px) {
+      .floating-badge {
+          gap: 10px;
+          padding: 10px 12px;
+          max-width: 144px;
+      }
+
+      .floating-badge-left {
+          left: -78px !important;
+          top: 14px !important;
+          transform: scale(0.82);
+          transform-origin: left top;
+      }
+
+      .floating-badge-right {
+          right: -78px !important;
+          bottom: 16px !important;
+          transform: scale(0.82);
+          transform-origin: right bottom;
+      }
+  }
+
+  @media (max-width: 480px) {
+      .floating-badge {
+          max-width: 128px;
+      }
+
+      .floating-badge-left {
+          left: -88px !important;
+          top: 8px !important;
+          transform: scale(0.76);
+      }
+
+      .floating-badge-right {
+          right: -88px !important;
+          bottom: 10px !important;
+          transform: scale(0.76);
+      }
   }
 
   .floating-ui-badge {
@@ -357,9 +407,10 @@ const INJECTED_STYLES = `
   .progress-ring {
       transform: rotate(-90deg);
       transform-origin: center;
-      stroke-dasharray: 402;
-      stroke-dashoffset: 402;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
       stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
   }
 `;
 
@@ -504,7 +555,7 @@ export function CinematicHero({
           "-=0.8",
         )
         .fromTo(".phone-widget", { y: 40, autoAlpha: 0, scale: 0.95 }, { y: 0, autoAlpha: 1, scale: 1, stagger: 0.15, ease: "back.out(1.2)", duration: 1.5 }, "-=1.5")
-        .to(".progress-ring", { strokeDashoffset: 60, duration: 2, ease: "power3.inOut" }, "-=1.2")
+        .to(".progress-ring", { strokeDashoffset: 18, duration: 2, ease: "power3.inOut" }, "-=1.2")
         .to(".counter-val", { innerHTML: metricValue, snap: { innerHTML: 1 }, duration: 2, ease: "expo.out" }, "-=2.0")
         .fromTo(".floating-badge", { y: 100, autoAlpha: 0, scale: 0.7, rotationZ: -10 }, { y: 0, autoAlpha: 1, scale: 1, rotationZ: 0, ease: "back.out(1.5)", duration: 1.5, stagger: 0.2 }, "-=2.0")
         .fromTo(".card-left-text", { x: -50, autoAlpha: 0 }, { x: 0, autoAlpha: 1, ease: "power4.out", duration: 1.5 }, "-=1.5")
@@ -635,8 +686,8 @@ export function CinematicHero({
 
                       <div className="phone-widget relative mx-auto mb-6 flex h-44 w-44 items-center justify-center drop-shadow-[0_15px_25px_rgba(0,0,0,0.8)]">
                         <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
-                          <circle cx="88" cy="88" r="64" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" />
-                          <circle className="progress-ring" cx="88" cy="88" r="64" fill="none" stroke="#3B82F6" strokeWidth="12" />
+                          <circle cx="88" cy="88" r="64" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="12" pathLength="100" />
+                          <circle className="progress-ring" cx="88" cy="88" r="64" fill="none" stroke="#3B82F6" strokeWidth="12" pathLength="100" />
                         </svg>
                         <div className="z-10 flex flex-col items-center text-center">
                           <span className="counter-val text-[2.45rem] font-extrabold tracking-[-0.06em] text-white">0</span>
@@ -715,7 +766,7 @@ export function CinematicHero({
                   </div>
                 </div>
 
-                <div className="floating-badge floating-ui-badge absolute left-[-15px] top-6 z-30 flex items-center gap-3 rounded-xl p-3 lg:left-[-80px] lg:top-12 lg:gap-4 lg:rounded-2xl lg:p-4">
+                <div className="floating-badge floating-badge-left floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:left-[-80px] lg:top-12 lg:gap-4 lg:rounded-2xl lg:p-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#4edea3]/30 bg-gradient-to-b from-[#4edea3]/20 to-[#166534]/8 shadow-inner lg:h-10 lg:w-10">
                     <Flame className="h-4 w-4 text-[#166534] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>
@@ -725,7 +776,7 @@ export function CinematicHero({
                   </div>
                 </div>
 
-                <div className="floating-badge floating-ui-badge absolute bottom-12 right-[-15px] z-30 flex items-center gap-3 rounded-xl p-3 lg:bottom-20 lg:right-[-80px] lg:gap-4 lg:rounded-2xl lg:p-4">
+                <div className="floating-badge floating-badge-right floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:bottom-20 lg:right-[-80px] lg:gap-4 lg:rounded-2xl lg:p-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#ffd6c4]/36 bg-gradient-to-b from-[#ffd6c4]/26 to-[#f6b59a]/10 shadow-inner lg:h-10 lg:w-10">
                     <Handshake className="h-4 w-4 text-[#a34f2a] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>
