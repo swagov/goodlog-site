@@ -5,6 +5,7 @@ import { Apple, BadgeCheck, Check, Flame, Handshake, Play } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { cn } from "@/lib/utils";
+import { FONTS } from "@/landing/constants/fonts";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -12,6 +13,38 @@ if (typeof window !== "undefined") {
 
 const INJECTED_STYLES = `
   .gsap-reveal { visibility: hidden; }
+
+  .cinematic-hero-root {
+      --hero-ink: #102119;
+      --hero-accent: #166534;
+      --hero-accent-soft: rgba(22, 101, 52, 0.16);
+      --hero-highlight: rgba(173, 230, 209, 0.32);
+      --hero-peach: rgba(255, 214, 196, 0.28);
+      --hero-border: rgba(255, 255, 255, 0.48);
+      --hero-panel: rgba(255, 255, 255, 0.3);
+      --hero-panel-strong: rgba(255, 255, 255, 0.42);
+      --hero-copy: rgba(16, 33, 25, 0.72);
+      font-family: ${FONTS.text};
+  }
+
+  .hero-display {
+      font-family: ${FONTS.display};
+  }
+
+  .hero-copy-tone {
+      color: var(--hero-copy);
+      font-family: ${FONTS.text};
+  }
+
+  .hero-atmosphere {
+      position: absolute;
+      inset: 0;
+      background:
+          radial-gradient(circle at 14% 18%, rgba(173, 230, 209, 0.46), transparent 24%),
+          radial-gradient(circle at 84% 12%, rgba(255, 214, 196, 0.34), transparent 24%),
+          radial-gradient(circle at 50% 42%, rgba(255,255,255,0.58), transparent 34%);
+      pointer-events: none;
+  }
 
   .film-grain {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -29,92 +62,120 @@ const INJECTED_STYLES = `
   }
 
   .text-3d-matte {
-      color: var(--color-foreground);
+      color: var(--hero-ink);
       text-shadow:
-          0 10px 30px color-mix(in srgb, var(--color-foreground) 20%, transparent),
-          0 2px 4px color-mix(in srgb, var(--color-foreground) 10%, transparent);
+          0 12px 32px rgba(78, 94, 86, 0.12),
+          0 2px 4px rgba(16, 33, 25, 0.08);
   }
 
   .text-silver-matte {
-      background: linear-gradient(180deg, var(--color-foreground) 0%, color-mix(in srgb, var(--color-foreground) 40%, transparent) 100%);
+      background: linear-gradient(180deg, #102119 0%, #166534 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       transform: translateZ(0);
       filter:
-          drop-shadow(0px 10px 20px color-mix(in srgb, var(--color-foreground) 15%, transparent))
-          drop-shadow(0px 2px 4px color-mix(in srgb, var(--color-foreground) 10%, transparent));
+          drop-shadow(0px 10px 20px rgba(78, 94, 86, 0.12))
+          drop-shadow(0px 2px 4px rgba(22, 101, 52, 0.08));
   }
 
   .text-card-silver-matte {
-      background: linear-gradient(180deg, #FFFFFF 0%, #A1A1AA 100%);
+      background: linear-gradient(180deg, #102119 0%, rgba(16, 33, 25, 0.58) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
       transform: translateZ(0);
       filter:
-          drop-shadow(0px 12px 24px rgba(0,0,0,0.8))
-          drop-shadow(0px 4px 8px rgba(0,0,0,0.6));
+          drop-shadow(0px 12px 28px rgba(78, 94, 86, 0.1))
+          drop-shadow(0px 3px 8px rgba(16, 33, 25, 0.08));
   }
 
   .premium-depth-card {
-      background: linear-gradient(145deg, #162C6D 0%, #0A101D 100%);
+      background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.46) 0%, rgba(244, 248, 244, 0.3) 42%, rgba(229, 239, 233, 0.2) 100%);
+      backdrop-filter: blur(28px) saturate(155%);
+      -webkit-backdrop-filter: blur(28px) saturate(155%);
       box-shadow:
-          0 40px 100px -20px rgba(0, 0, 0, 0.9),
-          0 20px 40px -20px rgba(0, 0, 0, 0.8),
-          inset 0 1px 2px rgba(255, 255, 255, 0.2),
-          inset 0 -2px 4px rgba(0, 0, 0, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.04);
+          0 40px 100px -28px rgba(78, 94, 86, 0.16),
+          0 18px 36px -18px rgba(78, 94, 86, 0.12),
+          inset 0 1px 1px rgba(255, 255, 255, 0.7),
+          inset 0 -1px 2px rgba(120, 134, 126, 0.1);
+      border: 1px solid var(--hero-border);
       position: relative;
+      isolation: isolate;
+  }
+
+  .premium-depth-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+          radial-gradient(circle at 18% 16%, var(--hero-highlight) 0%, transparent 28%),
+          radial-gradient(circle at 84% 20%, var(--hero-peach) 0%, transparent 28%),
+          linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+      pointer-events: none;
+      z-index: 1;
+  }
+
+  .premium-depth-card::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: inherit;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 2;
   }
 
   .card-sheen {
       position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 50;
-      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.06) 0%, transparent 40%);
+      background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255,255,255,0.28) 0%, transparent 42%);
       mix-blend-mode: screen; transition: opacity 0.3s ease;
   }
 
   .iphone-bezel {
-      background-color: #111;
+      background: linear-gradient(180deg, #1a231f 0%, #0e1311 100%);
       box-shadow:
-          inset 0 0 0 2px #52525B,
+          inset 0 0 0 2px rgba(144, 160, 152, 0.72),
           inset 0 0 0 7px #000,
-          0 40px 80px -15px rgba(0,0,0,0.9),
-          0 15px 25px -5px rgba(0,0,0,0.7);
+          0 40px 80px -15px rgba(26, 34, 29, 0.5),
+          0 15px 25px -5px rgba(26, 34, 29, 0.32);
       transform-style: preserve-3d;
   }
 
   .hardware-btn {
-      background: linear-gradient(90deg, #404040 0%, #171717 100%);
+      background: linear-gradient(90deg, #44504a 0%, #171d1a 100%);
       box-shadow:
-          -2px 0 5px rgba(0,0,0,0.8),
-          inset -1px 0 1px rgba(255,255,255,0.15),
-          inset 1px 0 2px rgba(0,0,0,0.8);
-      border-left: 1px solid rgba(255,255,255,0.05);
+          -2px 0 5px rgba(0,0,0,0.36),
+          inset -1px 0 1px rgba(255,255,255,0.1),
+          inset 1px 0 2px rgba(0,0,0,0.4);
+      border-left: 1px solid rgba(255,255,255,0.04);
   }
 
   .screen-glare {
-      background: linear-gradient(110deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0) 45%);
+      background: linear-gradient(110deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 45%);
   }
 
   .widget-depth {
-      background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%);
       box-shadow:
-          0 10px 20px rgba(0,0,0,0.3),
-          inset 0 1px 1px rgba(255,255,255,0.05),
-          inset 0 -1px 1px rgba(0,0,0,0.5);
-      border: 1px solid rgba(255,255,255,0.03);
+          0 10px 20px rgba(0,0,0,0.22),
+          inset 0 1px 1px rgba(255,255,255,0.08),
+          inset 0 -1px 1px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.05);
   }
 
   .floating-ui-badge {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: linear-gradient(135deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.18) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
       box-shadow:
-          0 0 0 1px rgba(255, 255, 255, 0.1),
-          0 25px 50px -12px rgba(0, 0, 0, 0.8),
-          inset 0 1px 1px rgba(255,255,255,0.2),
-          inset 0 -1px 1px rgba(0,0,0,0.5);
+          0 0 0 1px rgba(255, 255, 255, 0.5),
+          0 25px 50px -18px rgba(78, 94, 86, 0.16),
+          inset 0 1px 1px rgba(255,255,255,0.8),
+          inset 0 -1px 1px rgba(152,166,157,0.12);
   }
 
   .btn-modern-light, .btn-modern-dark {
@@ -188,7 +249,7 @@ export function CinematicHero({
   cardHeading = "Everything outside the classroom, finally in one place.",
   cardDescription = (
     <>
-      <span className="font-semibold text-white">GoodLog</span> helps students collect activities,
+      <span className="font-semibold text-[#102119]">GoodLog</span> helps students collect activities,
       evidence, and milestones in a portfolio schools and families can actually trust.
     </>
   ),
@@ -344,52 +405,53 @@ export function CinematicHero({
     <div
       ref={containerRef}
       className={cn(
-        "relative flex h-screen w-screen items-center justify-center overflow-hidden bg-background font-sans text-foreground antialiased",
+        "cinematic-hero-root relative flex h-screen w-screen items-center justify-center overflow-hidden bg-transparent text-[#102119] antialiased",
         className,
       )}
       style={{ perspective: "1500px" }}
       {...props}
     >
       <style dangerouslySetInnerHTML={{ __html: INJECTED_STYLES }} />
+      <div className="hero-atmosphere" aria-hidden="true" />
       <div className="film-grain" aria-hidden="true" />
       <div className="bg-grid-theme pointer-events-none absolute inset-0 z-0 opacity-50" aria-hidden="true" />
 
       <div className="hero-text-wrapper absolute z-10 flex w-screen transform-gpu flex-col items-center justify-center px-4 text-center will-change-transform">
-        <h1 className="text-track gsap-reveal text-3d-matte mb-2 text-5xl font-bold tracking-tight md:text-7xl lg:text-[6rem]">
+        <h1 className="hero-display text-track gsap-reveal text-3d-matte mb-2 text-5xl font-bold tracking-tight md:text-7xl lg:text-[6rem]">
           {tagline1}
         </h1>
-        <h1 className="text-days gsap-reveal text-silver-matte text-5xl font-extrabold tracking-tighter md:text-7xl lg:text-[6rem]">
+        <h1 className="hero-display text-days gsap-reveal text-silver-matte text-5xl font-extrabold tracking-tighter md:text-7xl lg:text-[6rem]">
           {tagline2}
         </h1>
       </div>
 
       <div className="cta-wrapper pointer-events-auto absolute z-10 flex w-screen flex-col items-center justify-center px-4 text-center will-change-transform">
-        <h2 className="text-silver-matte mb-6 text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
+        <h2 className="hero-display text-silver-matte mb-6 text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
           {ctaHeading}
         </h2>
-        <p className="mx-auto mb-12 max-w-xl text-lg font-light leading-relaxed text-slate-300 md:text-xl">
+        <p className="hero-copy-tone mx-auto mb-12 max-w-xl text-lg font-normal leading-relaxed md:text-xl">
           {ctaDescription}
         </p>
         <div className="flex flex-col gap-6 sm:flex-row">
           <a
             href={primaryCtaHref}
             aria-label={primaryCtaLabel}
-            className="btn-modern-light group flex items-center justify-center gap-3 rounded-[1.25rem] px-8 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className="bp group flex items-center justify-center gap-3 px-8 py-4 focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2"
           >
             <Apple className="h-8 w-8 transition-transform group-hover:scale-105" aria-hidden="true" />
             <div className="text-left">
-              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-neutral-500">Get started</div>
+              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-white/70">Get started</div>
               <div className="text-xl font-bold leading-none tracking-tight">{primaryCtaLabel}</div>
             </div>
           </a>
           <a
             href={secondaryCtaHref}
             aria-label={secondaryCtaLabel}
-            className="btn-modern-dark group flex items-center justify-center gap-3 rounded-[1.25rem] px-8 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-background"
+            className="bs group flex items-center justify-center gap-3 px-8 py-4 focus:outline-none focus:ring-2 focus:ring-[#166534] focus:ring-offset-2 focus:ring-offset-[#f7f7f2]"
           >
             <Play className="h-7 w-7 transition-transform group-hover:scale-105" aria-hidden="true" />
             <div className="text-left">
-              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-neutral-400">Explore</div>
+              <div className="mb-[-2px] text-[10px] font-bold uppercase tracking-wider text-[#1c3128]/65">Explore</div>
               <div className="text-xl font-bold leading-none tracking-tight">{secondaryCtaLabel}</div>
             </div>
           </a>
@@ -405,7 +467,7 @@ export function CinematicHero({
 
           <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-evenly px-4 py-6 lg:grid lg:grid-cols-3 lg:gap-8 lg:px-12 lg:py-0">
             <div className="card-right-text gsap-reveal order-1 z-20 flex w-full justify-center lg:order-3 lg:justify-end">
-              <h2 className="text-card-silver-matte text-5xl font-black uppercase tracking-tighter md:text-[5rem] lg:text-[8rem]">
+              <h2 className="hero-display text-card-silver-matte text-5xl font-black uppercase tracking-tighter md:text-[5rem] lg:text-[8rem]">
                 {brandName}
               </h2>
             </div>
@@ -421,7 +483,7 @@ export function CinematicHero({
                   <div className="hardware-btn absolute -left-[3px] top-[220px] z-0 h-[45px] w-[3px] rounded-l-md" aria-hidden="true" />
                   <div className="hardware-btn absolute -right-[3px] top-[170px] z-0 h-[70px] w-[3px] scale-x-[-1] rounded-r-md" aria-hidden="true" />
 
-                  <div className="absolute inset-[7px] z-10 overflow-hidden rounded-[2.5rem] bg-[#050914] text-white shadow-[inset_0_0_15px_rgba(0,0,0,1)]">
+                  <div className="absolute inset-[7px] z-10 overflow-hidden rounded-[2.5rem] bg-[linear-gradient(180deg,#0b1511_0%,#102119_52%,#132a21_100%)] text-white shadow-[inset_0_0_15px_rgba(0,0,0,1)]">
                     <div className="screen-glare pointer-events-none absolute inset-0 z-40" aria-hidden="true" />
 
                     <div className="absolute left-1/2 top-[5px] z-50 flex h-[28px] w-[100px] -translate-x-1/2 items-center justify-end rounded-full bg-black px-3 shadow-[inset_0_-1px_2px_rgba(255,255,255,0.1)]">
@@ -446,14 +508,14 @@ export function CinematicHero({
                         </svg>
                         <div className="z-10 flex flex-col items-center text-center">
                           <span className="counter-val text-4xl font-extrabold tracking-tighter text-white">0</span>
-                          <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-blue-200/50">{metricLabel}</span>
+                          <span className="mt-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-emerald-100/55">{metricLabel}</span>
                         </div>
                       </div>
 
                       <div className="space-y-3">
                         <div className="phone-widget widget-depth flex items-center rounded-2xl p-3">
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-xl border border-blue-400/20 bg-gradient-to-br from-blue-500/20 to-blue-600/5 shadow-inner">
-                            <BadgeCheck className="h-4 w-4 text-blue-400 drop-shadow-md" aria-hidden="true" />
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-300/20 bg-gradient-to-br from-emerald-300/16 to-emerald-500/5 shadow-inner">
+                            <BadgeCheck className="h-4 w-4 text-emerald-300 drop-shadow-md" aria-hidden="true" />
                           </div>
                           <div className="flex-1">
                             <div className="mb-2 h-2 w-20 rounded-full bg-neutral-300 shadow-inner" />
@@ -461,8 +523,8 @@ export function CinematicHero({
                           </div>
                         </div>
                         <div className="phone-widget widget-depth flex items-center rounded-2xl p-3">
-                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/20 bg-gradient-to-br from-emerald-500/20 to-emerald-600/5 shadow-inner">
-                            <Check className="h-4 w-4 text-emerald-400 drop-shadow-md" aria-hidden="true" />
+                          <div className="mr-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[#ffd6c4]/22 bg-gradient-to-br from-[#ffd6c4]/18 to-[#f6b59a]/6 shadow-inner">
+                            <Check className="h-4 w-4 text-[#ffd6c4] drop-shadow-md" aria-hidden="true" />
                           </div>
                           <div className="flex-1">
                             <div className="mb-2 h-2 w-16 rounded-full bg-neutral-300 shadow-inner" />
@@ -477,32 +539,32 @@ export function CinematicHero({
                 </div>
 
                 <div className="floating-badge floating-ui-badge absolute left-[-15px] top-6 z-30 flex items-center gap-3 rounded-xl p-3 lg:left-[-80px] lg:top-12 lg:gap-4 lg:rounded-2xl lg:p-4">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-blue-400/30 bg-gradient-to-b from-blue-500/20 to-blue-900/10 shadow-inner lg:h-10 lg:w-10">
-                    <Flame className="h-4 w-4 text-blue-50 drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#4edea3]/30 bg-gradient-to-b from-[#4edea3]/20 to-[#166534]/8 shadow-inner lg:h-10 lg:w-10">
+                    <Flame className="h-4 w-4 text-[#166534] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold tracking-tight text-white lg:text-sm">Applications tracked</p>
-                    <p className="text-[10px] font-medium text-blue-200/50 lg:text-xs">Momentum stays visible</p>
+                    <p className="text-xs font-bold tracking-tight text-[#102119] lg:text-sm">Applications tracked</p>
+                    <p className="text-[10px] font-medium text-[#1c3128]/55 lg:text-xs">Momentum stays visible</p>
                   </div>
                 </div>
 
                 <div className="floating-badge floating-ui-badge absolute bottom-12 right-[-15px] z-30 flex items-center gap-3 rounded-xl p-3 lg:bottom-20 lg:right-[-80px] lg:gap-4 lg:rounded-2xl lg:p-4">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-indigo-400/30 bg-gradient-to-b from-indigo-500/20 to-indigo-900/10 shadow-inner lg:h-10 lg:w-10">
-                    <Handshake className="h-4 w-4 text-blue-50 drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#ffd6c4]/36 bg-gradient-to-b from-[#ffd6c4]/26 to-[#f6b59a]/10 shadow-inner lg:h-10 lg:w-10">
+                    <Handshake className="h-4 w-4 text-[#a34f2a] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="text-xs font-bold tracking-tight text-white lg:text-sm">School-ready proof</p>
-                    <p className="text-[10px] font-medium text-blue-200/50 lg:text-xs">Shared in seconds</p>
+                    <p className="text-xs font-bold tracking-tight text-[#102119] lg:text-sm">School-ready proof</p>
+                    <p className="text-[10px] font-medium text-[#1c3128]/55 lg:text-xs">Shared in seconds</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="card-left-text gsap-reveal order-3 z-20 flex w-full flex-col justify-center px-4 text-center lg:order-1 lg:px-0 lg:text-left">
-              <h3 className="mb-2 text-2xl font-bold tracking-tight text-white md:text-3xl lg:mb-5 lg:text-4xl">
+              <h3 className="hero-display mb-2 text-2xl font-bold tracking-tight text-[#102119] md:text-3xl lg:mb-5 lg:text-4xl">
                 {cardHeading}
               </h3>
-              <p className="mx-auto max-w-sm text-sm font-normal leading-relaxed text-blue-100/70 md:text-base lg:mx-0 lg:max-w-none lg:text-lg">
+              <p className="mx-auto max-w-sm text-sm font-normal leading-relaxed text-[#1c3128]/68 md:text-base lg:mx-0 lg:max-w-none lg:text-lg">
                 {cardDescription}
               </p>
             </div>
