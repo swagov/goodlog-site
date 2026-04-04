@@ -84,6 +84,9 @@ export const globalCss = `
   .mobile-mockup-row{}
   .schools-icon{}
   .social-pill{}
+  .schools-folder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;max-width:1020px;margin:0 auto}
+  .schools-cta{transition:transform 240ms cubic-bezier(.22,.61,.36,1),box-shadow 240ms cubic-bezier(.22,.61,.36,1)!important}
+  .schools-cta:hover{transform:translateY(-2px) scale(1.03)!important}
   .waitlist-card{}
   .waitlist-form{}
   .waitlist-input{}
@@ -99,7 +102,7 @@ export const globalCss = `
   .legal-list{display:grid;gap:10px;padding-left:20px;color:#5e756a;font-family:${FONTS.text};font-size:14px;line-height:1.7}
   .legal-summary-card{transition:transform .24s ease, box-shadow .24s ease, background .24s ease}
   .legal-summary-card:hover{transform:translateY(-3px);box-shadow:0 24px 54px rgba(70,88,80,.11);background:rgba(255,255,255,.3)}
-  .legal-read-button{min-height:40px;padding:10px 16px}
+  .legal-read-button{min-height:44px;padding:12px 18px;width:100%;justify-content:center}
   .legal-table-wrap{display:grid;gap:10px;margin-top:4px}
   .legal-table{display:grid;grid-template-columns:1.1fr .8fr 2fr 1fr;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.34);font-family:${FONTS.text};font-size:12.5px;line-height:1.6;color:#536960}
   .legal-table-cell{display:grid;gap:4px;min-width:0}
@@ -192,9 +195,13 @@ export const globalCss = `
     .nl{display:none!important}
     .mb{display:flex!important}
     .fgrid{grid-template-columns:1fr 1fr!important}
+    .schools-folder-grid{grid-template-columns:1fr!important;gap:14px!important}
     .schg{grid-template-columns:1fr!important}
     .footer-links-grid{grid-template-columns:1fr 1fr!important}
     .footer-bottom{flex-direction:column!important;align-items:flex-start!important}
+  }
+  @media(max-width:1024px){
+    .schools-folder-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   }
   @media(max-width:480px){
     .sect{padding:54px 16px}

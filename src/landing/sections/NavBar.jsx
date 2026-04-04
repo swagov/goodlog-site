@@ -13,11 +13,11 @@ const NAV_ICONS = {
 
 const NAV_GRADIENTS = {
   Product:
-    "radial-gradient(circle, rgba(22,101,52,0.18) 0%, rgba(22,101,52,0.07) 52%, rgba(22,101,52,0) 100%)",
+    "radial-gradient(circle, rgba(22,101,52,0.16) 0%, rgba(22,101,52,0.06) 54%, rgba(22,101,52,0) 100%)",
   "For Schools":
-    "radial-gradient(circle, rgba(59,130,246,0.16) 0%, rgba(37,99,235,0.06) 52%, rgba(29,78,216,0) 100%)",
+    "radial-gradient(circle, rgba(59,130,246,0.14) 0%, rgba(37,99,235,0.05) 54%, rgba(29,78,216,0) 100%)",
   Pricing:
-    "radial-gradient(circle, rgba(245,158,11,0.16) 0%, rgba(217,119,6,0.06) 52%, rgba(180,83,9,0) 100%)",
+    "radial-gradient(circle, rgba(245,158,11,0.14) 0%, rgba(217,119,6,0.05) 54%, rgba(180,83,9,0) 100%)",
 };
 
 const NAV_ICON_COLORS = {
@@ -103,25 +103,25 @@ export const NavBar = () => {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          gap: 16,
-          padding: isScrolled ? "12px 18px" : "14px 18px",
+          gap: 14,
+          padding: isScrolled ? "10px 16px" : "12px 16px",
           borderRadius: 24,
-          background: isScrolled ? "rgba(255,255,255,.38)" : "rgba(255,255,255,.22)",
-          border: isScrolled ? "1px solid rgba(255,255,255,.46)" : "1px solid rgba(255,255,255,.32)",
-          boxShadow: isScrolled ? "0 18px 42px rgba(55,73,67,.12)" : "0 10px 26px rgba(55,73,67,.08)",
+          background: isScrolled ? "rgba(255,255,255,.36)" : "rgba(255,255,255,.2)",
+          border: isScrolled ? "1px solid rgba(255,255,255,.44)" : "1px solid rgba(255,255,255,.3)",
+          boxShadow: isScrolled ? "0 16px 38px rgba(55,73,67,.1)" : "0 8px 22px rgba(55,73,67,.06)",
           transition: "all .4s ease",
         }}
       >
         <BrandMark className="nav-brandmark" />
 
-        <div className="nl" style={{ display: "flex", alignItems: "center", gap: 14, marginLeft: "auto" }}>
+        <div className="nl" style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
           <MenuBar
             items={menuItems}
             activeItem={activeItem}
             onItemClick={handleMenuClick}
             className="nav-glow-menu"
           />
-          <a href="#waitlist" className="bp nav-cta" style={{ padding: "10px 18px", fontSize: 13 }}>
+          <a href="#waitlist" className="bp nav-cta" style={{ padding: "10px 16px", fontSize: 13 }}>
             Join Waitlist
           </a>
         </div>

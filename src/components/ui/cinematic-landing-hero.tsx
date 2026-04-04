@@ -291,13 +291,13 @@ const INJECTED_STYLES = `
   }
 
   .floating-badge-left {
-      left: -46px;
-      top: 28px;
+      left: -60px;
+      top: 24px;
   }
 
   .floating-badge-right {
-      right: -46px;
-      bottom: 54px;
+      right: -60px;
+      bottom: 50px;
   }
 
   .phone-label {
@@ -782,7 +782,7 @@ export function CinematicHero({
                   </div>
                 </div>
 
-                <div className="floating-badge floating-badge-left floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:left-[-80px] lg:top-12 lg:gap-4 lg:rounded-2xl lg:p-4">
+                <div className="floating-badge floating-badge-left floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:gap-4 lg:rounded-2xl lg:p-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#4edea3]/30 bg-gradient-to-b from-[#4edea3]/20 to-[#166534]/8 shadow-inner lg:h-10 lg:w-10">
                     <Flame className="h-4 w-4 text-[#166534] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>
@@ -792,7 +792,7 @@ export function CinematicHero({
                   </div>
                 </div>
 
-                <div className="floating-badge floating-badge-right floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:bottom-20 lg:right-[-80px] lg:gap-4 lg:rounded-2xl lg:p-4">
+                <div className="floating-badge floating-badge-right floating-ui-badge absolute z-30 flex items-center gap-3 rounded-xl p-3 lg:gap-4 lg:rounded-2xl lg:p-4">
                   <div className="flex h-8 w-8 items-center justify-center rounded-full border border-[#ffd6c4]/36 bg-gradient-to-b from-[#ffd6c4]/26 to-[#f6b59a]/10 shadow-inner lg:h-10 lg:w-10">
                     <Handshake className="h-4 w-4 text-[#a34f2a] drop-shadow-lg lg:h-5 lg:w-5" aria-hidden="true" />
                   </div>

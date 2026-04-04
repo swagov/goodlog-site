@@ -189,8 +189,8 @@ export const LegalSection = () => {
                 </p>
               </div>
 
-              <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 12, marginTop: "auto" }}>
-                <button type="button" onClick={() => openDocument(document.id)} className="bs legal-read-button">
+              <div style={{ display: "flex", width: "100%", alignItems: "center", gap: 12, marginTop: "auto" }}>
+                <button type="button" onClick={() => openDocument(document.id)} className="bs legal-read-button" style={{ width: "100%", justifyContent: "center" }}>
                   Read policy
                 </button>
               </div>

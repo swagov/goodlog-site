@@ -65,7 +65,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
     <motion.nav
       ref={ref}
       className={cn(
-        "relative overflow-hidden rounded-[22px] border border-white/45 bg-white/28 p-2 shadow-[0_18px_42px_rgba(55,73,67,0.1)] backdrop-blur-[20px] supports-[backdrop-filter]:bg-white/24",
+        "relative overflow-hidden rounded-[18px] border border-white/36 bg-white/22 p-1.5 shadow-[0_10px_22px_rgba(55,73,67,0.06)] backdrop-blur-[18px] supports-[backdrop-filter]:bg-white/18",
         className,
       )}
       initial="initial"
@@ -73,7 +73,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
       {...props}
     >
       <motion.div
-        className="pointer-events-none absolute -inset-3 rounded-[28px] bg-[radial-gradient(circle_at_top,rgba(173,230,209,0.28),transparent_44%),radial-gradient(circle_at_bottom_right,rgba(255,214,196,0.22),transparent_42%)]"
+        className="pointer-events-none absolute -inset-3 rounded-[24px] bg-[radial-gradient(circle_at_top,rgba(173,230,209,0.18),transparent_44%),radial-gradient(circle_at_bottom_right,rgba(255,214,196,0.14),transparent_42%)]"
         variants={navGlowVariants}
       />
       <ul
@@ -112,6 +112,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
                   <motion.div
                     className={cn(
                       "relative z-10 flex items-center gap-2.5 rounded-[18px] px-4 py-2.5 text-[13px] font-medium tracking-[-0.12px] text-[#51665c] transition-colors duration-300",
+                      "relative z-10 flex items-center gap-2 rounded-[14px] px-3.5 py-2 text-[12.5px] font-medium tracking-[-0.1px] text-[#51665c] transition-colors duration-300",
                       orientation === "vertical" ? "w-full justify-start" : "justify-center",
                       isActive ? "text-[#102119]" : "hover:text-[#102119]",
                     )}
@@ -126,14 +127,14 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
                       className="inline-flex items-center justify-center"
                       style={{ color: isActive ? item.iconColor : "#41564c" }}
                     >
-                      <Icon className="h-[18px] w-[18px]" />
+                      <Icon className="h-4 w-4" />
                     </span>
                     <span>{item.label}</span>
                   </motion.div>
 
                   <motion.div
                     className={cn(
-                      "absolute inset-0 z-10 flex items-center gap-2.5 rounded-[18px] px-4 py-2.5 text-[13px] font-medium tracking-[-0.12px] text-[#102119]",
+                      "absolute inset-0 z-10 flex items-center gap-2 rounded-[14px] px-3.5 py-2 text-[12.5px] font-medium tracking-[-0.1px] text-[#102119]",
                       orientation === "vertical" ? "w-full justify-start" : "justify-center",
                     )}
                     variants={backVariants}
@@ -145,7 +146,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
                     }}
                   >
                     <span className="inline-flex items-center justify-center" style={{ color: item.iconColor }}>
-                      <Icon className="h-[18px] w-[18px]" />
+                      <Icon className="h-4 w-4" />
                     </span>
                     <span>{item.label}</span>
                   </motion.div>

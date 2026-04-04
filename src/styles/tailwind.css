@@ -6,5 +6,23 @@
   :root {
     --color-background: #f7f7f2;
     --color-foreground: #102119;
+    --color-card: rgba(255, 255, 255, 0.88);
+    --color-card-foreground: #102119;
+    --color-popover: rgba(255, 255, 255, 0.94);
+    --color-popover-foreground: #102119;
+    --color-primary: #166534;
+    --color-primary-foreground: #f7f7f2;
+    --color-secondary: rgba(255, 255, 255, 0.72);
+    --color-secondary-foreground: #1d3128;
+    --color-muted: rgba(16, 33, 25, 0.08);
+    --color-muted-foreground: rgba(16, 33, 25, 0.68);
+    --color-accent: #d4a95f;
+    --color-accent-foreground: #3b2a10;
+    --color-border: rgba(16, 33, 25, 0.12);
+    --color-input: rgba(16, 33, 25, 0.12);
+    --color-ring: rgba(22, 101, 52, 0.32);
+    --color-folder-back: #c99754;
+    --color-folder-front: #dfb46b;
+    --color-folder-tab: #b98646;
   }
 }

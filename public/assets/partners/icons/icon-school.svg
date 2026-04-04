@@ -1,0 +1,18 @@
+<svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="schoolOrb" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(38 30) rotate(46.8) scale(69.7424)">
+      <stop stop-color="white" stop-opacity=".42"/>
+      <stop offset=".35" stop-color="#71F7C3" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#71F7C3" stop-opacity=".08"/>
+    </radialGradient>
+    <linearGradient id="schoolStroke" x1="56" y1="26" x2="56" y2="86" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white"/>
+      <stop offset="1" stop-color="#D8FCEF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="56" cy="56" r="46" fill="#112019" fill-opacity=".72"/>
+  <circle cx="56" cy="56" r="46" fill="url(#schoolOrb)"/>
+  <circle cx="56" cy="56" r="45.5" stroke="white" stroke-opacity=".12"/>
+  <path d="M56 28L79 39V47H75V72C75 77.523 70.523 82 65 82H47C41.4772 82 37 77.523 37 72V47H33V39L56 28Z" stroke="url(#schoolStroke)" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M48 56H64M48 66H64" stroke="url(#schoolStroke)" stroke-width="6.5" stroke-linecap="round"/>
+</svg>
