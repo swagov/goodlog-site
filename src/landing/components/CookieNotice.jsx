@@ -79,7 +79,7 @@ export const CookieNotice = () => {
               fontWeight: 700,
               letterSpacing: 1.2,
               textTransform: "uppercase",
-              color: "#166534",
+              color: "var(--brand-green)",
             }}
           >
             Privacy Notice
@@ -89,7 +89,7 @@ export const CookieNotice = () => {
               fontFamily: FONTS.text,
               fontSize: 13.5,
               lineHeight: 1.6,
-              color: "#4f655d",
+              color: "var(--brand-ink-soft)",
             }}
           >
             {message}

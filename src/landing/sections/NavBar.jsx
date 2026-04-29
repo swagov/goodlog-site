@@ -13,17 +13,17 @@ const NAV_ICONS = {
 
 const NAV_GRADIENTS = {
   Product:
-    "radial-gradient(circle, rgba(22,101,52,0.16) 0%, rgba(22,101,52,0.06) 54%, rgba(22,101,52,0) 100%)",
+    "radial-gradient(circle, rgba(62,206,93,0.18) 0%, rgba(62,206,93,0.06) 54%, rgba(62,206,93,0) 100%)",
   "For Schools":
-    "radial-gradient(circle, rgba(59,130,246,0.14) 0%, rgba(37,99,235,0.05) 54%, rgba(29,78,216,0) 100%)",
+    "radial-gradient(circle, rgba(62,206,93,0.12) 0%, rgba(0,118,250,0.06) 54%, rgba(0,118,250,0) 100%)",
   Pricing:
-    "radial-gradient(circle, rgba(245,158,11,0.14) 0%, rgba(217,119,6,0.05) 54%, rgba(180,83,9,0) 100%)",
+    "radial-gradient(circle, rgba(62,206,93,0.12) 0%, rgba(159,109,255,0.06) 54%, rgba(159,109,255,0) 100%)",
 };
 
 const NAV_ICON_COLORS = {
-  Product: "#166534",
-  "For Schools": "#2563eb",
-  Pricing: "#d97706",
+  Product: "#3ECE5D",
+  "For Schools": "#0076FA",
+  Pricing: "#9F6DFF",
 };
 
 const DEFAULT_ACTIVE_ITEM = NAV_LINKS[0]?.label ?? "Product";
@@ -45,7 +45,19 @@ export const NavBar = () => {
   );
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    let frameId = 0;
+
+    const syncScrolledState = () => {
+      const nextValue = window.scrollY > 50;
+      setIsScrolled((current) => (current === nextValue ? current : nextValue));
+      frameId = 0;
+    };
+
+    const handleScroll = () => {
+      if (frameId) return;
+      frameId = window.requestAnimationFrame(syncScrolledState);
+    };
+
     const handleHashChange = () => {
       const matchedItem = menuItems.find((item) => item.href === window.location.hash);
       if (matchedItem) {
@@ -62,6 +74,9 @@ export const NavBar = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("hashchange", handleHashChange);
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, [menuItems]);
 
@@ -81,6 +96,11 @@ export const NavBar = () => {
     setIsMobileMenuOpen(false);
   };
 
+  const handleBrandClick = () => {
+    setActiveItem(DEFAULT_ACTIVE_ITEM);
+    setIsMobileMenuOpen(false);
+  };
+
   return (
     <nav
       className="nav-wrap"
@@ -90,7 +110,7 @@ export const NavBar = () => {
         left: 0,
         right: 0,
         zIndex: 100,
-        padding: isScrolled ? "10px 24px" : "16px 24px",
+        padding: isScrolled ? "10px var(--layout-gutter)" : "16px var(--layout-gutter)",
         background: "transparent",
         transition: "all .4s ease",
       }}
@@ -98,7 +118,7 @@ export const NavBar = () => {
       <div
         className="glass-panel nav-panel"
         style={{
-          maxWidth: 1140,
+          maxWidth: "var(--layout-max-width)",
           margin: "0 auto",
           display: "flex",
           justifyContent: "space-between",
@@ -112,7 +132,23 @@ export const NavBar = () => {
           transition: "all .4s ease",
         }}
       >
-        <BrandMark className="nav-brandmark" />
+        <a
+          href="#hero"
+          onClick={handleBrandClick}
+          title="Go to top of page"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: 40,
+            padding: "4px 2px",
+            textDecoration: "none",
+            borderRadius: 14,
+            flexShrink: 0,
+          }}
+        >
+          <BrandMark className="nav-brandmark" labelSize={17} iconSize={28} gap={9} />
+        </a>
 
         <div className="nl" style={{ display: "flex", alignItems: "center", gap: 10, marginLeft: "auto" }}>
           <MenuBar
@@ -153,7 +189,7 @@ export const NavBar = () => {
           id="mobile-navigation-menu"
           className="glass-panel mobile-nav-panel"
           style={{
-            maxWidth: 1140,
+            maxWidth: "var(--layout-max-width)",
             margin: "10px auto 0",
             padding: "18px",
             display: "grid",

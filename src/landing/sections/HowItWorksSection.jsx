@@ -2,55 +2,162 @@ import { Reveal } from "../components/Reveal";
 import { FONTS } from "../constants/fonts";
 import { HOW_IT_WORKS_STEPS } from "../data/content";
 
+const STEP_ACCENT = { color: "var(--brand-green)", wash: "var(--brand-green-soft)" };
+const HOW_IT_WORKS_BACKGROUND = "/assets/how-it-works/how-it-works-relief-drive-cutout.png";
+
 export const HowItWorksSection = () => (
-  <section id="product" className="sect">
-    <Reveal>
-      <p className="section-eyebrow" style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
-        How It Works
-      </p>
-    </Reveal>
-    <Reveal delay={0.08}>
-      <h2 className="section-title" style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 540, marginBottom: 52 }}>
-        From scattered activities to a <span style={{ color: "#166534" }}>verified portfolio.</span>
-      </h2>
-    </Reveal>
-    <div className="sg" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
-      {HOW_IT_WORKS_STEPS.map((step, index) => (
-        <Reveal key={step.number} delay={0.08 * index}>
+  <section id="product" className="sect how-it-works-section">
+    <div className="how-shell">
+      <Reveal className="how-story-reveal">
+        <div
+          className="how-story glass-panel"
+          style={{
+            padding: "34px 30px",
+            borderRadius: 28,
+            position: "relative",
+            overflow: "hidden",
+          }}
+        >
+          <div className="how-story-content">
           <div
-            className="section-card"
+            aria-hidden="true"
             style={{
-              padding: "28px 22px",
-              borderRadius: 18,
-              border: "1px solid rgba(255,255,255,.38)",
-              background: "rgba(255,255,255,.22)",
-              backdropFilter: "blur(18px)",
-              WebkitBackdropFilter: "blur(18px)",
-              height: "100%",
-              transition: "border-color .3s, box-shadow .3s",
+              position: "absolute",
+              inset: "-22% auto auto -8%",
+              width: 220,
+              height: 220,
+              borderRadius: "50%",
+              background: "radial-gradient(circle, rgba(62,206,93,.2), transparent 68%)",
+              pointerEvents: "none",
             }}
-            onMouseEnter={(event) => {
-              event.currentTarget.style.borderColor = "rgba(111,251,190,.34)";
-              event.currentTarget.style.boxShadow = "0 18px 34px rgba(22,101,52,.10)";
-            }}
-            onMouseLeave={(event) => {
-              event.currentTarget.style.borderColor = "rgba(255,255,255,.38)";
-              event.currentTarget.style.boxShadow = "none";
+          />
+          <p
+            className="section-eyebrow"
+            style={{
+              fontFamily: FONTS.text,
+              fontSize: 11,
+              textTransform: "uppercase",
+              letterSpacing: 1.8,
+              color: "var(--brand-ink-soft)",
+              fontWeight: 600,
+              marginBottom: 14,
+              position: "relative",
             }}
           >
-            <div className="card-icon" style={{ color: "#166534", marginBottom: 14 }}>{step.icon}</div>
-            <div style={{ fontFamily: FONTS.mono, fontSize: 10.5, color: "#ccc", letterSpacing: 1, marginBottom: 6 }}>
-              {step.number}
-            </div>
-            <div className="card-title" style={{ fontFamily: FONTS.display, fontSize: 17, fontWeight: 600, color: "#111", marginBottom: 8, letterSpacing: -0.3 }}>
-              {step.title}
-            </div>
-            <p className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#667d73", lineHeight: 1.55, letterSpacing: -0.1 }}>
-              {step.description}
-            </p>
+            How It Works
+          </p>
+          <h2
+            className="section-title"
+            style={{
+              fontFamily: FONTS.display,
+              fontSize: 40,
+              fontWeight: 600,
+              letterSpacing: -1.5,
+              lineHeight: 1.08,
+              maxWidth: 520,
+              marginBottom: 18,
+              position: "relative",
+            }}
+          >
+            From scattered activities to a <span className="brand-gradient-accent">verified portfolio.</span>
+          </h2>
+          <p
+            className="section-lead"
+            style={{
+              fontFamily: FONTS.text,
+              fontSize: 15.5,
+              lineHeight: 1.68,
+              letterSpacing: -0.15,
+              color: "var(--brand-ink-soft)",
+              maxWidth: 480,
+              marginBottom: 26,
+              position: "relative",
+            }}
+          >
+            GoodLog turns the whole student journey into one clean flow, from discovering the right opportunity to presenting real, structured proof when it matters.
+          </p>
           </div>
-        </Reveal>
-      ))}
+          <div className="how-story-scene" aria-hidden="true">
+            <div className="how-story-scene-glow" />
+            <img
+              src={HOW_IT_WORKS_BACKGROUND}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="how-story-scene-image"
+            />
+          </div>
+        </div>
+      </Reveal>
+      <div className="how-grid">
+        {HOW_IT_WORKS_STEPS.map((step, index) => (
+          <Reveal key={step.number} delay={0.08 * index} className="how-card-reveal">
+            {(() => {
+              const accent = STEP_ACCENT;
+
+              return (
+            <article
+              className="how-card section-card"
+              style={{
+                padding: "22px 20px 20px",
+                borderRadius: 22,
+                border: "1px solid rgba(255,255,255,.42)",
+                background:
+                  "linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.18))",
+                backdropFilter: "blur(18px)",
+                WebkitBackdropFilter: "blur(18px)",
+                minHeight: 0,
+                position: "relative",
+                overflow: "hidden",
+              }}
+            >
+              <span className="how-card-number" aria-hidden="true">
+                {step.number}
+              </span>
+              <div className="how-card-top">
+                <span className="how-card-step" style={{ color: accent.color, background: accent.wash, borderColor: accent.wash }}>
+                  {step.number}
+                </span>
+                <div className="card-icon how-card-icon" style={{ color: accent.color }}>
+                  {step.icon}
+                </div>
+              </div>
+              <div
+                className="card-title"
+                style={{
+                  fontFamily: FONTS.display,
+                  fontSize: 24,
+                  fontWeight: 600,
+                  color: "#0f1d17",
+                  marginBottom: 8,
+                  letterSpacing: -0.56,
+                  position: "relative",
+                  zIndex: 1,
+                }}
+              >
+                {step.title}
+              </div>
+              <p
+                className="card-copy"
+                style={{
+                  fontFamily: FONTS.text,
+                  fontSize: 14.25,
+                  color: "var(--brand-ink-soft)",
+                  lineHeight: 1.56,
+                  letterSpacing: -0.13,
+                  maxWidth: 244,
+                  position: "relative",
+                  zIndex: 1,
+                }}
+              >
+                {step.description}
+              </p>
+            </article>
+              );
+            })()}
+          </Reveal>
+        ))}
+      </div>
     </div>
   </section>
 );

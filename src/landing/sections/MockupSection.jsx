@@ -9,7 +9,11 @@ import {
 
 export const MockupSection = () => (
   <Reveal>
-    <div id="students" className="mockup-stage" style={{ padding: "0 24px 100px", maxWidth: 1140, margin: "0 auto" }}>
+    <div
+      id="students"
+      className="mockup-stage"
+      style={{ padding: "0 var(--layout-gutter) 100px", maxWidth: "var(--layout-max-width)", margin: "0 auto" }}
+    >
       <div className="dm">
         <DashboardMockup />
       </div>
@@ -48,7 +52,7 @@ export const MockupSection = () => (
                 textAlign: "center",
                 fontFamily: FONTS.mono,
                 fontSize: 10.5,
-                color: "#6a8177",
+                color: "var(--brand-ink-soft)",
               }}
             >
               goodlog.app/dashboard
@@ -59,7 +63,7 @@ export const MockupSection = () => (
             <div className="mobile-mockup-title" style={{ fontFamily: FONTS.display, fontSize: 15, fontWeight: 600, marginBottom: 4 }}>
               Your Portfolio
             </div>
-            <div className="mobile-mockup-meta" style={{ fontFamily: FONTS.text, fontSize: 12, color: "#6f8178", marginBottom: 14 }}>
+            <div className="mobile-mockup-meta" style={{ fontFamily: FONTS.text, fontSize: 12, color: "var(--brand-ink-soft)", marginBottom: 14 }}>
               24 activities · 142 hours · school-ready
             </div>
 
@@ -74,13 +78,13 @@ export const MockupSection = () => (
                     background: "rgba(255,255,255,.22)",
                   }}
                 >
-                  <div style={{ fontFamily: FONTS.text, fontSize: 10, color: "#6a8177", textTransform: "uppercase", letterSpacing: 0.6 }}>
+                  <div style={{ fontFamily: FONTS.text, fontSize: 10, color: "var(--brand-ink-soft)", textTransform: "uppercase", letterSpacing: 0.6 }}>
                     {metric.label}
                   </div>
                   <div style={{ fontFamily: FONTS.display, fontSize: 20, fontWeight: 600, color: "#102119", marginTop: 3 }}>
                     {metric.value}
                   </div>
-                  <div style={{ fontFamily: FONTS.text, fontSize: 10.5, color: "#166534", marginTop: 2, fontWeight: 500 }}>
+                  <div style={{ fontFamily: FONTS.text, fontSize: 10.5, color: "var(--brand-blue)", marginTop: 2, fontWeight: 500 }}>
                     {metric.caption}
                   </div>
                 </div>
@@ -104,10 +108,10 @@ export const MockupSection = () => (
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
-                    <div style={{ color: "#22352d", fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                    <div style={{ color: "var(--brand-ink)", fontWeight: 500, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {activity.title}
                     </div>
-                    <div style={{ color: "#7a8f85", fontSize: 11, marginTop: 2 }}>
+                    <div style={{ color: "var(--brand-ink-soft)", fontSize: 11, marginTop: 2 }}>
                       {activity.tag}
                     </div>
                   </div>
@@ -117,7 +121,7 @@ export const MockupSection = () => (
                       fontSize: 10.5,
                       padding: "4px 8px",
                       borderRadius: 999,
-                      background: activity.status === "Verified" ? "rgba(22,101,52,.08)" : "rgba(202,138,4,.08)",
+                      background: activity.status === "Verified" ? "var(--brand-green-soft)" : "var(--brand-purple-soft)",
                       color: activity.color,
                       fontWeight: 600,
                     }}
@@ -141,8 +145,8 @@ export const MockupSection = () => (
                   fontSize: 12.5,
                 }}
               >
-                <span style={{ color: "#33463e" }}>{category.label}</span>
-                <span style={{ color: "#166534", fontWeight: 600 }}>{category.count}</span>
+                <span style={{ color: "var(--brand-ink)" }}>{category.label}</span>
+                <span style={{ color: "var(--brand-green-deep)", fontWeight: 600 }}>{category.count}</span>
               </div>
             ))}
           </div>

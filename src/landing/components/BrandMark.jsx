@@ -24,6 +24,7 @@ export const BrandMark = ({
         alt={logoAlt}
         width={iconSize}
         height={iconSize}
+        decoding="async"
         style={{
           width: "100%",
           height: "100%",

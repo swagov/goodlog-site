@@ -3,10 +3,10 @@ export const SITE_CONFIG = {
   siteUrl: "https://goodlog.app",
   appUrl: "https://app.goodlog.app",
   assets: {
-    logo: "/goodlog-logo-transparent.png",
-    logoSquare: "/goodlog-logo-transparent-square.png",
-    favicon: "/favicon.png",
-    appleTouchIcon: "/apple-touch-icon.png",
+    logo: "/brand/goodlog-mark.svg",
+    logoSquare: "/brand/goodlog-mark.svg",
+    favicon: "/brand/favicon.png",
+    appleTouchIcon: "/brand/apple-touch-icon.png",
   },
   contactEmail: "hello@goodlog.app",
   schoolPilotEmail: "partners@goodlog.app",
@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
       "GoodLog helps students discover opportunities, log verified activities, and build structured portfolios for CAS, university applications, and school reporting.",
     keywords:
       "GoodLog, student portfolio, CAS tracking, IB schools, extracurricular portfolio, verified achievements, school pilot",
-    ogImage: "/goodlog-logo-transparent.png",
+    ogImage: "/brand/goodlog-mark.png",
   },
 };
 

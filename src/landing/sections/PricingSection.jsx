@@ -1,80 +1,118 @@
+import { motion } from "framer-motion";
 import { Reveal } from "../components/Reveal";
 import { FONTS } from "../constants/fonts";
 import { SITE_CONFIG } from "../constants/site";
 
-const pricingCards = [
+const PRICING_CARDS = [
   {
-    title: "Students",
-    price: "Free",
-    description:
-      "A personal portfolio for extracurriculars, CAS tracking, reflections, and evidence collection.",
-    bullets: [
-      "Opportunity discovery",
-      "Activity logging and evidence uploads",
-      "Portfolio timeline and export prep",
-      "AI-assisted reflection support",
-    ],
-    ctaLabel: "Join Waitlist",
+    id: "student",
+    alt: "GoodLog free student pricing card with portfolio dashboard preview",
     href: "#waitlist",
+    className: "pricing-reference-card-student",
+    ctaClassName: "pricing-reference-cta-student",
+    ctaLabel: "Create your free portfolio",
+    ctaMeta: "No credit card required",
+    src: "/assets/pricing/pricing-student-reference-v2.png",
   },
   {
-    title: "Schools & Partners",
-    price: "Custom",
-    description:
-      "Institutional reporting, verification workflows, and school pilots tailored to IB and student-impact programs.",
-    bullets: [
-      "Verification workflows",
-      "Operational dashboards",
-      "IB/CAS reporting support",
-      "Partner and pilot onboarding",
-    ],
-    ctaLabel: "Book a Pilot Call",
+    id: "school",
+    alt: "GoodLog school and partner pricing card with institutional dashboard preview",
     href: `mailto:${SITE_CONFIG.schoolPilotEmail}?subject=GoodLog%20School%20Pilot`,
+    className: "pricing-reference-card-school",
+    ctaClassName: "pricing-reference-cta-school",
+    ctaLabel: "Explore school solutions",
+    ctaMeta: "Book a pilot call",
+    src: "/assets/pricing/pricing-school-reference-v2.png",
   },
 ];
 
+function PricingReferenceCard({ alt, className, ctaClassName, ctaLabel, ctaMeta, href, src }) {
+  return (
+    <article className={`pricing-reference-card ${className}`}>
+      <motion.div
+        className="pricing-reference-visual"
+        whileHover={{ y: -6, scale: 1.006 }}
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <img
+          src={src}
+          alt={alt}
+          className="pricing-reference-image"
+          loading="eager"
+          decoding="async"
+        />
+      </motion.div>
+
+      <motion.a
+        href={href}
+        className={`pricing-reference-cta ${ctaClassName}`}
+        whileHover={{ y: -2, scale: 1.01 }}
+        whileTap={{ scale: 0.985 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <span className="pricing-reference-cta-copy">
+          <strong>{ctaLabel}</strong>
+          <small>{ctaMeta}</small>
+        </span>
+        <span className="pricing-reference-cta-arrow" aria-hidden="true">
+          →
+        </span>
+      </motion.a>
+    </article>
+  );
+}
+
 export const PricingSection = () => (
-  <section id="pricing" className="sect">
+  <section id="pricing" className="sect pricing-access-section">
     <Reveal>
-      <p className="section-eyebrow" style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.6, color: "#166534", fontWeight: 600, marginBottom: 14 }}>
-        Pricing
-      </p>
+      <div className="pricing-access-intro pricing-access-intro-minimal">
+        <p
+          className="section-eyebrow"
+          style={{
+            fontFamily: FONTS.text,
+            fontSize: 11,
+            textTransform: "uppercase",
+            letterSpacing: 1.6,
+            color: "var(--brand-ink-soft)",
+            fontWeight: 600,
+            marginBottom: 14,
+          }}
+        >
+          Pricing
+        </p>
+        <h2
+          className="section-title"
+          style={{
+            fontFamily: FONTS.display,
+            fontSize: 38,
+            fontWeight: 600,
+            letterSpacing: -1.5,
+            lineHeight: 1.08,
+            maxWidth: 760,
+            margin: "0 auto 14px",
+          }}
+        >
+          Start free as a student. <span className="brand-gradient-accent">Scale with your school.</span>
+        </h2>
+        <p
+          className="section-lead"
+          style={{
+            fontFamily: FONTS.text,
+            fontSize: 15,
+            lineHeight: 1.6,
+            color: "var(--brand-ink-soft)",
+            maxWidth: 520,
+            margin: "0 auto",
+          }}
+        >
+          Two clear entry points: one for students building their portfolio, one for institutions running impact at scale.
+        </p>
+      </div>
     </Reveal>
-    <Reveal delay={0.08}>
-      <h2 className="section-title" style={{ fontFamily: FONTS.display, fontSize: 40, fontWeight: 600, letterSpacing: -1.5, lineHeight: 1.12, maxWidth: 580, marginBottom: 18 }}>
-        Clear pricing for launch. <span style={{ color: "#166534" }}>No guesswork.</span>
-      </h2>
-    </Reveal>
-    <Reveal delay={0.15}>
-      <p className="section-lead" style={{ fontFamily: FONTS.text, fontSize: 16, lineHeight: 1.65, color: "#667d73", maxWidth: 560, marginBottom: 40 }}>
-        Students start free. Schools and ecosystem partners onboard through a guided pilot so reporting, permissions,
-        and workflows fit the program from day one.
-      </p>
-    </Reveal>
-    <div className="pg" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 18 }}>
-      {pricingCards.map((card, index) => (
-        <Reveal key={card.title} delay={0.08 * index}>
-          <div className="glass-panel section-card" style={{ padding: 28, borderRadius: 24, height: "100%" }}>
-            <div style={{ fontFamily: FONTS.text, fontSize: 11, textTransform: "uppercase", letterSpacing: 1.2, color: "#6c8077", fontWeight: 700, marginBottom: 10 }}>
-              {card.title}
-            </div>
-            <div style={{ fontFamily: FONTS.display, fontSize: 42, fontWeight: 700, color: "#102119", letterSpacing: -1.6, marginBottom: 10 }}>
-              {card.price}
-            </div>
-            <p className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 14, lineHeight: 1.6, color: "#667d73", marginBottom: 22 }}>
-              {card.description}
-            </p>
-            <div style={{ display: "grid", gap: 10, marginBottom: 24 }}>
-              {card.bullets.map((bullet) => (
-                <div key={bullet} className="card-copy" style={{ fontFamily: FONTS.text, fontSize: 13.5, color: "#203129" }}>
-                  {bullet}
-                </div>
-              ))}
-            </div>
-            <a href={card.href} className={card.price === "Free" ? "bp" : "bs"} style={{ width: "100%", justifyContent: "center" }}>
-              {card.ctaLabel}
-            </a>
-          </div>
+    <div className="pricing-access-grid pricing-reference-grid">
+      {PRICING_CARDS.map((card, index) => (
+        <Reveal key={card.id} delay={0.08 + index * 0.06}>
+          <PricingReferenceCard {...card} />
         </Reveal>
       ))}
     </div>

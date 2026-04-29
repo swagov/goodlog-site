@@ -21,20 +21,20 @@ export interface MenuBarProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const itemVariants = {
-  initial: { rotateX: 0, opacity: 1 },
-  hover: { rotateX: -90, opacity: 0 },
+  initial: { y: 0, opacity: 1, scale: 1 },
+  hover: { y: -8, opacity: 0, scale: 0.985 },
 };
 
 const backVariants = {
-  initial: { rotateX: 90, opacity: 0 },
-  hover: { rotateX: 0, opacity: 1 },
+  initial: { y: 8, opacity: 0, scale: 0.985 },
+  hover: { y: 0, opacity: 1, scale: 1 },
 };
 
 const sharedTransition = {
   type: "spring",
-  stiffness: 110,
-  damping: 20,
-  duration: 0.42,
+  stiffness: 150,
+  damping: 24,
+  duration: 0.38,
 };
 
 const glowVariants = {
@@ -119,8 +119,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
                     variants={itemVariants}
                     transition={sharedTransition}
                     style={{
-                      transformStyle: "preserve-3d",
-                      transformOrigin: "center bottom",
+                      transformOrigin: "center center",
                     }}
                   >
                     <span
@@ -140,9 +139,7 @@ export const MenuBar = React.forwardRef<HTMLDivElement, MenuBarProps>(
                     variants={backVariants}
                     transition={sharedTransition}
                     style={{
-                      transformStyle: "preserve-3d",
-                      transformOrigin: "center top",
-                      rotateX: 90,
+                      transformOrigin: "center center",
                     }}
                   >
                     <span className="inline-flex items-center justify-center" style={{ color: item.iconColor }}>

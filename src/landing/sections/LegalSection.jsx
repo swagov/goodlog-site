@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { Reveal } from "../components/Reveal";
 import { FONTS } from "../constants/fonts";
 import { SITE_CONFIG } from "../constants/site";
@@ -54,6 +55,8 @@ export const LegalSection = () => {
 
   useEffect(() => {
     if (!activeDocument) {
+      document.body.classList.remove("legal-modal-open");
+      document.documentElement.classList.remove("legal-modal-open");
       return undefined;
     }
 
@@ -65,10 +68,16 @@ export const LegalSection = () => {
     };
 
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    document.body.classList.add("legal-modal-open");
+    document.documentElement.classList.add("legal-modal-open");
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      document.body.classList.remove("legal-modal-open");
+      document.documentElement.classList.remove("legal-modal-open");
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [activeDocument]);
@@ -84,55 +93,43 @@ export const LegalSection = () => {
   };
 
   return (
-    <section id="legal" className="sect" style={{ paddingTop: 60 }}>
-      <Reveal>
-        <p
-          className="section-eyebrow"
-          style={{
-            fontFamily: FONTS.text,
-            fontSize: 11,
-            textTransform: "uppercase",
-            letterSpacing: 1.6,
-            color: "#166534",
-            fontWeight: 600,
-            marginBottom: 14,
-          }}
-        >
-          Legal, Privacy & Security
-        </p>
-      </Reveal>
-      <Reveal delay={0.08}>
-        <h2
-          className="section-title"
-          style={{
-            fontFamily: FONTS.display,
-            fontSize: 34,
-            fontWeight: 600,
-            letterSpacing: -1.3,
-            lineHeight: 1.12,
-            maxWidth: 760,
-            marginBottom: 18,
-          }}
-        >
-          Clear policies, presented as compact launch cards instead of a heavy wall of text.
-        </h2>
-      </Reveal>
-      <Reveal delay={0.15}>
-        <p
-          className="section-lead"
-          style={{
-            fontFamily: FONTS.text,
-            fontSize: 15,
-            lineHeight: 1.65,
-            color: "#667d73",
-            maxWidth: 760,
-            marginBottom: 30,
-          }}
-        >
-          Each document opens in a focused reading view, while the landing page keeps a lighter and more premium
-          footprint.
-        </p>
-      </Reveal>
+    <section id="legal" className="sect legal-section" style={{ paddingTop: 60 }}>
+      <div className="legal-intro">
+        <div className="legal-intro-copy">
+          <Reveal>
+            <p
+              className="section-eyebrow"
+              style={{
+                fontFamily: FONTS.text,
+                fontSize: 11,
+                textTransform: "uppercase",
+                letterSpacing: 1.6,
+                color: "#166534",
+                fontWeight: 600,
+                marginBottom: 14,
+              }}
+            >
+              Legal, Privacy & Security
+            </p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h2
+              className="section-title"
+              style={{
+                fontFamily: FONTS.display,
+                fontSize: 34,
+                fontWeight: 600,
+                letterSpacing: -1.3,
+                lineHeight: 1.12,
+                maxWidth: 760,
+                marginBottom: 18,
+              }}
+            >
+              Foundational policies for <span className="brand-gradient-accent">trust, privacy, and security</span> at every layer.
+            </h2>
+          </Reveal>
+        </div>
+      </div>
 
       <div className="lggrid legal-card-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 18 }}>
         {LEGAL_DOCUMENTS.map((document, index) => (
@@ -182,7 +179,7 @@ export const LegalSection = () => {
                     fontFamily: FONTS.text,
                     fontSize: 13.5,
                     lineHeight: 1.62,
-                    color: "#667d73",
+                    color: "var(--brand-ink-soft)",
                   }}
                 >
                   {document.summary}
@@ -199,119 +196,122 @@ export const LegalSection = () => {
         ))}
       </div>
 
-      {activeDocument ? (
-        <div className="legal-modal-shell" role="dialog" aria-modal="true" aria-labelledby={`${activeDocument.id}-title`}>
-          <div className="legal-modal-backdrop" onClick={closeDocument} />
-          <div className="glass-panel legal-modal">
-            <div className="legal-modal-head">
-              <div style={{ display: "grid", gap: 8 }}>
-                <span
-                  style={{
-                    fontFamily: FONTS.text,
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: 1.2,
-                    textTransform: "uppercase",
-                    color: "#166534",
-                  }}
-                >
-                  {activeDocument.eyebrow}
-                </span>
-                <h3
-                  id={`${activeDocument.id}-title`}
-                  style={{
-                    fontFamily: FONTS.display,
-                    fontSize: 28,
-                    fontWeight: 600,
-                    color: "#102119",
-                    lineHeight: 1.14,
-                    letterSpacing: -1.1,
-                  }}
-                >
-                  {activeDocument.title}
-                </h3>
-                <p
-                  className="legal-meta"
-                  style={{
-                    fontFamily: FONTS.text,
-                    fontSize: 13,
-                    color: "#6f877c",
-                    lineHeight: 1.5,
-                  }}
-                >
-                  Last updated: {activeDocument.lastUpdated}
-                </p>
-              </div>
-
-              <div className="legal-modal-actions">
-                <a
-                  href={`mailto:${SITE_CONFIG.securityEmail}?subject=GoodLog%20${encodeURIComponent(activeDocument.contactLabel)}`}
-                  className="bs legal-contact"
-                >
-                  Contact security
-                </a>
-                <button type="button" className="bp legal-close-button" onClick={closeDocument}>
-                  Close
-                </button>
-              </div>
-            </div>
-
-            <p
-              style={{
-                fontFamily: FONTS.text,
-                fontSize: 14.5,
-                lineHeight: 1.7,
-                color: "#556d63",
-                marginTop: 18,
-              }}
-            >
-              {activeDocument.intro}
-            </p>
-
-            <div className="legal-body">
-              {activeDocument.sections.map((section) => (
-                <section key={section.title} style={{ display: "grid", gap: 12 }}>
-                  <h4
-                    style={{
-                      fontFamily: FONTS.display,
-                      fontSize: 19,
-                      fontWeight: 600,
-                      letterSpacing: -0.5,
-                      color: "#172820",
-                    }}
-                  >
-                    {section.title}
-                  </h4>
-
-                  {section.paragraphs?.map((paragraph) => (
-                    <p
-                      key={paragraph}
+      {activeDocument
+        ? createPortal(
+            <div className="legal-modal-shell" role="dialog" aria-modal="true" aria-labelledby={`${activeDocument.id}-title`}>
+              <div className="legal-modal-backdrop" onClick={closeDocument} />
+              <div className="glass-panel legal-modal">
+                <div className="legal-modal-head">
+                  <div style={{ display: "grid", gap: 8 }}>
+                    <span
                       style={{
                         fontFamily: FONTS.text,
-                        fontSize: 14,
-                        lineHeight: 1.7,
-                        color: "#5e756a",
+                        fontSize: 11,
+                        fontWeight: 700,
+                        letterSpacing: 1.2,
+                        textTransform: "uppercase",
+                        color: "#166534",
                       }}
                     >
-                      {paragraph}
+                      {activeDocument.eyebrow}
+                    </span>
+                    <h3
+                      id={`${activeDocument.id}-title`}
+                      style={{
+                        fontFamily: FONTS.display,
+                        fontSize: 28,
+                        fontWeight: 600,
+                        color: "#102119",
+                        lineHeight: 1.14,
+                        letterSpacing: -1.1,
+                      }}
+                    >
+                      {activeDocument.title}
+                    </h3>
+                    <p
+                      className="legal-meta"
+                      style={{
+                        fontFamily: FONTS.text,
+                        fontSize: 13,
+                        color: "var(--brand-ink-soft)",
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      Last updated: {activeDocument.lastUpdated}
                     </p>
-                  ))}
+                  </div>
 
-                  {section.list ? (
-                    <ul className="legal-list">
-                      {section.list.map((item) => (
-                        <li key={item}>{item}</li>
+                  <div className="legal-modal-actions">
+                    <a
+                      href={`mailto:${SITE_CONFIG.securityEmail}?subject=GoodLog%20${encodeURIComponent(activeDocument.contactLabel)}`}
+                      className="bs legal-contact"
+                    >
+                      Contact security
+                    </a>
+                    <button type="button" className="bp legal-close-button" onClick={closeDocument}>
+                      Close
+                    </button>
+                  </div>
+                </div>
+
+                <p
+                  style={{
+                    fontFamily: FONTS.text,
+                    fontSize: 14.5,
+                    lineHeight: 1.7,
+                    color: "var(--brand-ink-soft)",
+                    marginTop: 18,
+                  }}
+                >
+                  {activeDocument.intro}
+                </p>
+
+                <div className="legal-body">
+                  {activeDocument.sections.map((section) => (
+                    <section key={section.title} style={{ display: "grid", gap: 12 }}>
+                      <h4
+                        style={{
+                          fontFamily: FONTS.display,
+                          fontSize: 19,
+                          fontWeight: 600,
+                          letterSpacing: -0.5,
+                          color: "var(--brand-ink)",
+                        }}
+                      >
+                        {section.title}
+                      </h4>
+
+                      {section.paragraphs?.map((paragraph) => (
+                        <p
+                          key={paragraph}
+                          style={{
+                            fontFamily: FONTS.text,
+                            fontSize: 14,
+                            lineHeight: 1.7,
+                            color: "var(--brand-ink-soft)",
+                          }}
+                        >
+                          {paragraph}
+                        </p>
                       ))}
-                    </ul>
-                  ) : null}
 
-                  {section.inventory ? renderInventoryTable(section.inventory) : null}
-                </section>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : null}
+                      {section.list ? (
+                        <ul className="legal-list">
+                          {section.list.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      {section.inventory ? renderInventoryTable(section.inventory) : null}
+                    </section>
+                  ))}
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 };

@@ -33,19 +33,19 @@ export const DASHBOARD_ACTIVITY_ITEMS = [
     title: "Beach Cleanup — Jumeirah",
     tag: "Service",
     status: "Verified",
-    color: "#166534",
+    color: "#3ECE5D",
   },
   {
     title: "MUN Conference — THIMUN",
     tag: "Leadership",
     status: "Pending",
-    color: "#ca8a04",
+    color: "#9F6DFF",
   },
   {
     title: "Coding Workshop — Al Noor",
     tag: "Creativity",
     status: "Verified",
-    color: "#166534",
+    color: "#0076FA",
   },
 ];
 
@@ -55,11 +55,33 @@ export const MOBILE_PORTFOLIO_CATEGORIES = [
   { label: "Creativity", count: "7 activities" },
 ];
 
-export const PROBLEM_POINTS = [
-  "Opportunities are hard to find",
-  "Activities stay scattered",
-  "Evidence gets lost over time",
-  "Verification is manual and messy",
+export const PROBLEM_SECTION_COPY = {
+  eyebrow: "The Problem",
+  title: "Students do meaningful work.",
+  accent: "Most of it disappears.",
+  description:
+    "Before universities, CAS coordinators, or schools can value a student's contribution, that work has to be captured, structured, and trusted. Today it usually isn't.",
+};
+
+export const PROBLEM_PROOF_ITEMS = [
+  {
+    title: "Scattered Evidence",
+    description:
+      "Hours, photos, notes, screenshots, and confirmations live in different places long before anyone reviews them.",
+    status: "Disconnected trail",
+  },
+  {
+    title: "Weak Structure",
+    description:
+      "Reflections get rushed, records become inconsistent, and the context behind real effort fades over time.",
+    status: "Context gets lost",
+  },
+  {
+    title: "Low Trust",
+    description:
+      "Without verification, even meaningful work becomes difficult to prove and easy to overlook when it matters most.",
+    status: "0 verified signals",
+  },
 ];
 
 export const HOW_IT_WORKS_STEPS = [
@@ -199,8 +221,8 @@ export const INSTITUTIONAL_PROOF = {
   trustCaption: "Shaped around early conversations with coordinators, school operators, and ecosystem partners ahead of launch.",
   avatars: [
     { initials: "SA", background: "linear-gradient(135deg, #3b3b3a, #1f1f1f)" },
-    { initials: "IE", background: "linear-gradient(135deg, #24513b, #12271c)" },
-    { initials: "PR", background: "linear-gradient(135deg, #5a4636, #2e241b)" },
+    { initials: "IE", background: "linear-gradient(135deg, #0076FA, #2357d9)" },
+    { initials: "PR", background: "linear-gradient(135deg, #9F6DFF, #6f4ae3)" },
   ],
 };
 

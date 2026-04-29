@@ -43,7 +43,7 @@ export const DashboardMockup = () => (
             borderRadius: 5,
             padding: "3px 28px",
             fontSize: 11,
-            color: "#658176",
+            color: "var(--brand-ink-soft)",
             fontFamily: FONTS.mono,
           }}
         >
@@ -72,8 +72,8 @@ export const DashboardMockup = () => (
               borderRadius: 7,
               fontSize: 12.5,
               fontFamily: FONTS.text,
-              color: index === 0 ? "#166534" : "#777",
-              background: index === 0 ? "rgba(111,251,190,.18)" : "transparent",
+              color: index === 0 ? "var(--brand-green-deep)" : "var(--brand-ink-soft)",
+              background: index === 0 ? "var(--brand-green-soft)" : "transparent",
               fontWeight: index === 0 ? 600 : 400,
               marginBottom: 2,
             }}
@@ -88,7 +88,7 @@ export const DashboardMockup = () => (
             <div style={{ fontFamily: FONTS.display, fontSize: 16, fontWeight: 600, color: "#111" }}>
               Welcome back
             </div>
-            <div style={{ fontFamily: FONTS.text, fontSize: 12, color: "#999", marginTop: 2 }}>
+            <div style={{ fontFamily: FONTS.text, fontSize: 12, color: "var(--brand-ink-soft)", marginTop: 2 }}>
               3 activities this week · 2 pending
             </div>
           </div>
@@ -96,7 +96,7 @@ export const DashboardMockup = () => (
             style={{
               padding: "6px 13px",
               borderRadius: 7,
-              background: "rgba(23,101,82,.84)",
+              background: "linear-gradient(135deg, var(--brand-green), var(--brand-blue))",
               color: "white",
               fontSize: 11.5,
               fontFamily: FONTS.text,
@@ -113,7 +113,7 @@ export const DashboardMockup = () => (
               <div
                 style={{
                   fontSize: 10.5,
-                  color: "#6a8177",
+                  color: "var(--brand-ink-soft)",
                   fontFamily: FONTS.text,
                   textTransform: "uppercase",
                   letterSpacing: 0.6,
@@ -134,9 +134,9 @@ export const DashboardMockup = () => (
               >
                 {metric.value}
               </div>
-              <div style={{ fontSize: 10.5, color: "#166534", fontFamily: FONTS.text, marginTop: 2, fontWeight: 500 }}>
-                {metric.caption}
-              </div>
+                <div style={{ fontSize: 10.5, color: "var(--brand-blue)", fontFamily: FONTS.text, marginTop: 2, fontWeight: 500 }}>
+                  {metric.caption}
+                </div>
             </div>
           ))}
         </div>
@@ -168,7 +168,7 @@ export const DashboardMockup = () => (
                   padding: "2px 7px",
                   borderRadius: 4,
                   background: "rgba(255,255,255,.3)",
-                  color: "#5f766c",
+                  color: "var(--brand-ink-soft)",
                   fontFamily: FONTS.text,
                 }}
               >
@@ -179,7 +179,7 @@ export const DashboardMockup = () => (
                   fontSize: 10.5,
                   padding: "2px 7px",
                   borderRadius: 4,
-                  background: activity.status === "Verified" ? "rgba(22,101,52,.07)" : "rgba(202,138,4,.07)",
+                  background: activity.status === "Verified" ? "var(--brand-green-soft)" : "var(--brand-purple-soft)",
                   color: activity.color,
                   fontFamily: FONTS.text,
                   fontWeight: 500,

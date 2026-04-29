@@ -48,12 +48,13 @@ export const WaitlistSection = () => {
   };
 
   return (
-    <section id="waitlist" style={{ position: "relative" }}>
+    <section id="waitlist" className="waitlist-section" style={{ position: "relative" }}>
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: "radial-gradient(ellipse at center,rgba(22,101,52,.04) 0%,transparent 70%)",
+          background:
+            "radial-gradient(ellipse at center,rgba(62,206,93,.08) 0%, rgba(0,118,250,.04) 48%, rgba(159,109,255,.02) 72%, transparent 78%)",
           pointerEvents: "none",
         }}
       />
@@ -67,23 +68,23 @@ export const WaitlistSection = () => {
               gap: 8,
               padding: "6px 16px",
               borderRadius: 980,
-              background: "rgba(22,101,52,.05)",
-              border: "1px solid rgba(22,101,52,.08)",
+              background: "color-mix(in srgb, var(--brand-green) 9%, white)",
+              border: "1px solid color-mix(in srgb, var(--brand-green) 18%, white)",
               marginBottom: 28,
             }}
           >
-            <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#166534", animation: "pulse 2s infinite" }} />
-            <span style={{ fontFamily: FONTS.text, fontSize: 12, fontWeight: 500, color: "#166534" }}>Early Access</span>
+            <div style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--brand-green)", animation: "pulse 2s infinite" }} />
+            <span style={{ fontFamily: FONTS.text, fontSize: 12, fontWeight: 500, color: "var(--brand-green-deep)" }}>Early Access</span>
           </div>
         </Reveal>
         <div className="glass-panel waitlist-card" style={{ maxWidth: 760, margin: "0 auto", padding: "34px 28px", borderRadius: 30, background: "rgba(255,255,255,.26)" }}>
           <Reveal delay={0.08}>
             <h2 className="section-title section-title-lg" style={{ fontFamily: FONTS.display, fontSize: 44, fontWeight: 600, letterSpacing: -2, lineHeight: 1.08, maxWidth: 560, margin: "0 auto 18px" }}>
-              Start building your portfolio <span style={{ color: "#166534" }}>before everyone else.</span>
+              Start building your portfolio <span className="brand-gradient-accent">before everyone else.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
-            <p className="section-lead" style={{ fontFamily: FONTS.text, fontSize: 16, color: "#667d73", maxWidth: 420, margin: "0 auto 32px", lineHeight: 1.6 }}>
+            <p className="section-lead" style={{ fontFamily: FONTS.text, fontSize: 16, color: "var(--brand-ink-soft)", maxWidth: 420, margin: "0 auto 32px", lineHeight: 1.6 }}>
               Join the waitlist for early access. Be first to organize, verify, and present your impact.
             </p>
           </Reveal>
@@ -140,7 +141,7 @@ export const WaitlistSection = () => {
               style={{
                 fontFamily: FONTS.text,
                 fontSize: 11.5,
-                color: status === "error" ? "#b42318" : "#667d73",
+                color: status === "error" ? "#b42318" : "var(--brand-ink-soft)",
                 marginTop: 12,
                 lineHeight: 1.55,
               }}

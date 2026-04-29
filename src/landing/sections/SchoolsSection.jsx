@@ -7,6 +7,13 @@ const PARTNER_FOLDERS = [
   {
     title: "School pilots",
     description: "Early pilot workflows for coordinators, evidence review, and calmer student progress visibility.",
+    palette: {
+      glow: "radial-gradient(circle at 50% 72%, rgba(62,206,93,.18) 0%, rgba(62,206,93,.06) 34%, transparent 72%)",
+      border: "rgba(62,206,93,.16)",
+      folderBack: "#2f9b47",
+      folderFront: "#54c96e",
+      folderTab: "#267b3a",
+    },
     projects: [
       { id: "school-1", image: "/assets/partners/backgrounds/school-pilot-1.jpg", title: "Coordinator view" },
       { id: "school-2", image: "/assets/partners/backgrounds/school-pilot-2.jpg", title: "Evidence review" },
@@ -16,6 +23,13 @@ const PARTNER_FOLDERS = [
   {
     title: "NGO partnerships",
     description: "Cleaner volunteering proof and structured touchpoints for service-learning and impact partners.",
+    palette: {
+      glow: "radial-gradient(circle at 50% 72%, rgba(0,118,250,.18) 0%, rgba(0,118,250,.06) 34%, transparent 72%)",
+      border: "rgba(0,118,250,.16)",
+      folderBack: "#1564c8",
+      folderFront: "#3d8df2",
+      folderTab: "#0f4fa0",
+    },
     projects: [
       { id: "ngo-1", image: "/assets/partners/backgrounds/ngo-1.jpg", title: "Volunteer proof" },
       { id: "ngo-2", image: "/assets/partners/backgrounds/ngo-2.jpg", title: "Mentor touchpoints" },
@@ -25,6 +39,13 @@ const PARTNER_FOLDERS = [
   {
     title: "University pathways",
     description: "Stronger portfolio context and student stories for pathway partners and admissions conversations.",
+    palette: {
+      glow: "radial-gradient(circle at 50% 72%, rgba(159,109,255,.18) 0%, rgba(159,109,255,.06) 34%, transparent 72%)",
+      border: "rgba(159,109,255,.18)",
+      folderBack: "#7551c6",
+      folderFront: "#a27aff",
+      folderTab: "#5f3ead",
+    },
     projects: [
       { id: "university-1", image: "/assets/partners/backgrounds/university-1.jpg", title: "Portfolio export" },
       { id: "university-2", image: "/assets/partners/backgrounds/university-2.jpg", title: "Readiness brief" },
@@ -36,12 +57,11 @@ const PARTNER_FOLDERS = [
 export const SchoolsSection = () => (
   <section
     id="forschools"
+    className="schools-section"
     style={{
       background:
-        "radial-gradient(circle at top right, rgba(78,222,163,.09), transparent 24%), linear-gradient(180deg, #171717 0%, #101010 100%)",
+        "radial-gradient(circle at top right, rgba(62,206,93,.11), transparent 24%), radial-gradient(circle at 18% 18%, rgba(159,109,255,.09), transparent 30%), radial-gradient(circle at 78% 62%, rgba(0,118,250,.08), transparent 28%), linear-gradient(180deg, #171717 0%, #101010 100%)",
       color: "white",
-      borderTop: "1px solid rgba(255,255,255,.05)",
-      borderBottom: "1px solid rgba(255,255,255,.05)",
       "--color-card": "rgba(24, 27, 26, 0.72)",
       "--color-card-foreground": "#f3f5f2",
       "--color-muted": "rgba(255,255,255,0.08)",
@@ -95,7 +115,9 @@ export const SchoolsSection = () => (
           >
             Three early partnership paths
             <br />
-            <span style={{ color: "#6ffbbe" }}>for shaping what GoodLog becomes.</span>
+            <span className="brand-gradient-accent-on-dark">
+              for shaping what GoodLog becomes.
+            </span>
           </h2>
         </Reveal>
 
@@ -121,7 +143,13 @@ export const SchoolsSection = () => (
       <div className="schools-folder-grid">
         {PARTNER_FOLDERS.map((folder, index) => (
           <Reveal key={folder.title} delay={0.12 + index * 0.06}>
-            <AnimatedFolder title={folder.title} description={folder.description} projects={folder.projects} className="w-full" />
+            <AnimatedFolder
+              title={folder.title}
+              description={folder.description}
+              projects={folder.projects}
+              palette={folder.palette}
+              className="w-full"
+            />
           </Reveal>
         ))}
       </div>
@@ -130,7 +158,7 @@ export const SchoolsSection = () => (
         <div style={{ marginTop: 28, display: "flex", justifyContent: "center" }}>
           <a
             href={`mailto:${SITE_CONFIG.schoolPilotEmail}?subject=GoodLog%20School%20Pilot`}
-            className="bp-green schools-cta"
+            className="bp-green waitlist-button schools-cta"
             style={{
               minHeight: 48,
               padding: "14px 22px",
